@@ -1,0 +1,1100 @@
+{
+  "schema": "christmas-couple-dance-video/scene@v10",
+  "title": "圣诞树下的礼物 · 7 镜 blocking 草图",
+  "note": "blocking + papercraft3d（three.js 立体书场景实现值）；v7 = 第 5 轮 S7 庆祝（24.5s/7 镜）；v8 = 第 6 轮：标题改纸艺同风格 + ?name= 接收礼物者名字（S7 主标题上方）；v9 = R7-03：名字加哑光纸白底衬 + 长名 auto_shrink 放宽（12 字抽检）；v10 = 第 7 轮字效重做（去掉名字白底；红纸字面 + 纸白厚边 + 深棕厚切边；画布加大 2304×768 / 1536×360）",
+  "spec": {
+    "aspect": "9:16",
+    "viewBox": [
+      360,
+      640
+    ],
+    "duration_sec": 24.5,
+    "fps": 24,
+    "stop_motion_fps": 12,
+    "shots": 7
+  },
+  "palette": {
+    "snow": "#F6F0E6",
+    "paper": "#EFE6D6",
+    "pineDeep": "#1F4A3A",
+    "pine": "#2F6B4F",
+    "sage": "#8FB39A",
+    "red": "#B23A32",
+    "redDeep": "#7E2622",
+    "brick": "#C9614B",
+    "gold": "#E3B25C",
+    "candle": "#F2D08A",
+    "kraft": "#A87C55",
+    "brown": "#5A3E2B",
+    "night": "#22344A",
+    "night2": "#2E4756",
+    "rose": "#D9A3A0"
+  },
+  "elements": [
+    {
+      "id": "tree",
+      "kind": "crossCard×2 + layered leaves + string lights + star topper",
+      "label": "圣诞树",
+      "anchor": [
+        250,
+        440
+      ],
+      "note": "层叠松绿纸片；灯串为唯一高亮源；树顶星暖金；树下 15 件礼物堆（含 2 处叠放）"
+    },
+    {
+      "id": "ground",
+      "kind": "printGround + 3 层嵌套平行卡纸",
+      "label": "纸雪地面 / 小径",
+      "anchor": [
+        180,
+        486
+      ]
+    },
+    {
+      "id": "gift-spot",
+      "kind": "prismFold 敞口木收纳箱（roof:'none'）",
+      "label": "礼物存放处 LOC",
+      "anchor": [
+        88,
+        418
+      ],
+      "note": "第 1 轮：从左侧木桌移到圣诞树下、和礼物堆一起；LOC (6.15,-2.60) yaw -0.16 w2.9 d1.8 h0.95；箱内 1 主角礼盒 + 2 小礼盒"
+    },
+    {
+      "id": "gift",
+      "kind": "boxFold + 1 个识别细节层",
+      "label": "礼物 GIFT",
+      "anchor": [
+        86,
+        406
+      ],
+      "note": "默认礼盒只拍外盒与蝴蝶结；起始在收纳箱里 (5.72,0.32,-1.98) 顶 1.6 露出箱口"
+    },
+    {
+      "id": "G",
+      "kind": "paper-puppet (3.5–4 头身，10–20 张纸片)",
+      "label": "赠礼方 G",
+      "anchor": [
+        132,
+        442
+      ],
+      "note": "默认造型：短发 · 深色毛衣 · 卡其裤"
+    },
+    {
+      "id": "R",
+      "kind": "paper-puppet (3.5–4 头身，10–20 张纸片)",
+      "label": "收礼方 R",
+      "anchor": [
+        180,
+        442
+      ],
+      "note": "默认造型：长发 · 米白外套 · 干玫瑰色围巾"
+    },
+    {
+      "id": "snow",
+      "kind": "paper-life (createLife)",
+      "label": "纸雪 / 纸屑",
+      "note": "第 1 轮：box {w:4.6,d:4.0,h:5.2} 覆盖到 y≈22.9 天空；230 disc 小雪 + 26 flake + 12 confetti + 130 motes；H.onRestart 里 reset"
+    }
+  ],
+  "beats": [
+    {
+      "id": "S1",
+      "start": 0.0,
+      "end": 2.5,
+      "title": "圣诞树全景",
+      "camera": "wide, 3/4 pop-up view pitch 14°, slow push-in +3%→+8%",
+      "transform": "两人并肩；灯串逐串亮起；G 侧头看 R + 邀请手势 1.0–1.8s（out +0.15 fwd +0.50）"
+    },
+    {
+      "id": "S2",
+      "start": 2.5,
+      "end": 12.5,
+      "title": "树下共舞 10.0s（一镜到底）",
+      "camera": "ONE SHOT medium two-shot (no cuts, no close-up): azim -6°→+14°, dist 30.5→28.5, pitch 12°→10.5°, target y 2.8, 10.0s",
+      "transform": "共舞 10.0s（一镜到底，8 段大动作 + 3 次 360° 旋转）：① 大摆臂+大摇摆 2.65–3.75（平移 ±0.45、roll 同向 ±0.10、外手 0.30↔2.05）② 双人转圈 360° 3.75–5.65（整对绕中点转，半间距 0.88→1.146，内手 0.53）③ G 单人旋身 360° 5.65–6.70 ④ R 单人旋身 360° 6.70–7.75 ⑤ 大跳+大跨步 7.75–8.85（+0.30 跳两次，腿 ±0.55）⑥ 大侧倾 8.85–9.95（向外 roll ±0.30、G 屈膝 0.30、外手 2.20）⑦ 大摆臂+换手 9.95–11.05 ⑧ 收势 11.05–12.15"
+    },
+    {
+      "id": "S3",
+      "start": 12.5,
+      "end": 15.0,
+      "title": "牵手走向礼物存放处",
+      "camera": "tracking dist 30→28, azim 4°→14°, pitch 12°; rack focus to LOC 14.15–14.95",
+      "transform": "牵手并排同进度走向树下收纳箱 12.55–14.9s（间距恒 1.70、同 z）；焦点转到存放处"
+    },
+    {
+      "id": "S4",
+      "start": 15.0,
+      "end": 17.5,
+      "title": "取出礼物",
+      "camera": "medium near 15.0–16.55 (dist 23→19, azim 14°→9°, pitch 10°→8°) → hard cut gift macro 16.55–17.5 (dist 9.4→8.2, focus=gift)",
+      "transform": "G 蹲下 15.35–16.55；礼盒 16.0–16.7 从收纳箱走分段绕行路径（抬起 → G 左侧 lx −1.45 → 身前 lz 0.75 → 进手）；16.55 硬切礼物微距"
+    },
+    {
+      "id": "S5",
+      "start": 17.5,
+      "end": 19.8,
+      "title": "赠礼与反应",
+      "camera": "two-shot dist 25.5 → push to R 18.15–18.95 (16.5) → pull back 19.05–19.8",
+      "transform": "G 双手递出（out 0.20 fwd 0.42）；18.05–18.55 交接（两人 yaw 0.05 同朝镜头、同 z）；R 18.72–19.42 惊喜 + 18.92 轻跳 0.2；相视（G +0.25 / R −0.15）"
+    },
+    {
+      "id": "S6",
+      "start": 19.8,
+      "end": 21.0,
+      "title": "收尾定格",
+      "camera": "wide dist 47→53.5, pull-out (no hold; S7 follows)",
+      "transform": "并肩（G 内手 out 0.78 fwd 0.42）；R 抱礼盒；抬头（headX -0.24/-0.26）；灯串 19.9–20.32 微亮"
+    },
+    {
+      "id": "S7",
+      "start": 21.0,
+      "end": 24.5,
+      "title": "庆祝收尾：礼盒飞至画面正中 + 上方「圣诞快乐」",
+      "camera": "medium push-in: target → C7 (5.8, 6.14, −1.6), dist 53.5→27 (slow push 1.5 after 22.2), pitch 14°→8°, azim 0.3°→0°; hold 24.1–24.5",
+      "transform": "21.0–22.2 礼盒从 R 手里飞起（二次贝塞尔，控制点 (6.8,4.6,1.2)）→ 画面正中 C7（居中、放大 2.4×、悬停）；22.0–24.5 上方居中「圣诞快乐」纸艺大字（红字金边 + 积雪 + 灯串/星/雪花/冬青 + 光晕，轻摇 + 亮度呼吸）；纸屑/纸雪；24.1–24.5 定格"
+    }
+  ],
+  "giver_switch": {
+    "param": "?giver=woman",
+    "note": "G/R 纸偶互换（G=女生，R=男生）；时间码与镜头不变"
+  },
+  "next_steps": [
+    "已完成（第 1–6 轮）：24.5s / 588 帧 / 7 镜；共舞 10.0s 一镜到底（8 段大动作 + 3 次 360° 旋转）；S7 庆祝（礼盒飞中心 + 纸艺「圣诞快乐」+ 上方 ?name= 名字）；雪放大；树饰 74 件；树下收纳箱 + 礼物堆 16 件；全片 588 帧逐帧穿模审计 0 issue",
+    "SKILL 文档层（brief.json / prompt.md / --receiver-name）由文档/SKILL 负责人在 templates/christmas-couple-dance-video/** 之外的 skill 文件里同步（scene 模板只提供 ?name=）",
+    "未做：配乐与纸声（H.recordFlap / H.setMusicRenderer 未接，音轨为静音 AAC）、12fps 定格 boil、LOC 掀盖机构、用户照片/描述参数化",
+    "由文档负责人同步：references/storyboard.md、video-prompt-template.md、qa-checklist.md（24.5s / 7 镜 / S7 庆祝 + 名字）"
+  ],
+  "papercraft3d": {
+    "entry": "index.html",
+    "scene_js": "scene.js",
+    "harness": "harness.js (papercraft template, unmodified)",
+    "frame": {
+      "width": 1080,
+      "height": 1920,
+      "aspect": "9:16",
+      "fps": 24,
+      "frames": 588,
+      "duration_sec": 24.5,
+      "hold_from": 24.1
+    },
+    "url_params": {
+      "giver": "giver=woman 互换赠礼方向（默认男→女）",
+      "t": "0..27 定格某一秒",
+      "play": "0 停在 0s",
+      "capture": "capture.py 用",
+      "name": "接收礼物者名字（1–12 字，默认「亲爱的」）→ S7「圣诞快乐」正上方居中"
+    },
+    "world": {
+      "units": "1 unit ~ 1cm 卡纸；纸偶 ~4.4 高，树 ~16.4 高",
+      "tree": {
+        "x": 5.9,
+        "z": -5.5,
+        "yaw": 0.5,
+        "height": 16.4,
+        "kind": "crossCard（两片松绿 90° 插接）+ 三串纸灯 + 暖金树顶星"
+      },
+      "gift": {
+        "scale": 0.66,
+        "kind": "crossCard 礼盒（红盒 + 暖金十字丝带 + 蝴蝶结）",
+        "start": [
+          5.72,
+          0.32,
+          -1.98
+        ],
+        "note": "起始在收纳箱里，静止 yaw 对齐收纳箱（-0.16）",
+        "rest_yaw": -0.16
+      },
+      "dance_center": [
+        -1.4,
+        2.35
+      ],
+      "orbit_radius": 0.88,
+      "start": {
+        "G": [
+          -2.28,
+          2.35
+        ],
+        "R": [
+          -0.52,
+          2.35
+        ]
+      },
+      "end": {
+        "G": [
+          4.95,
+          -1.15
+        ],
+        "R": [
+          6.65,
+          -1.15
+        ],
+        "note": "同 z 并排（间距 1.70）"
+      },
+      "backdrop": {
+        "z": -12.4,
+        "layers": [
+          "夜色天幕 + 星点 + 纸月",
+          "雪丘",
+          "松林"
+        ]
+      },
+      "stage_page": {
+        "x0": -9.2,
+        "x1": 11.4,
+        "z0": -11.0,
+        "z1": 4.6
+      },
+      "snow_life": {
+        "heroHeight": 4.4,
+        "center": [
+          2.2,
+          0,
+          -1.6
+        ],
+        "box": {
+          "w": 4.6,
+          "d": 4.0,
+          "h": 5.2
+        },
+        "kinds": [
+          {
+            "type": "fallers",
+            "cut": "disc",
+            "count": 170,
+            "size": [
+              0.032,
+              0.075
+            ]
+          },
+          {
+            "type": "fallers",
+            "cut": "flake",
+            "count": 22,
+            "size": [
+              0.03,
+              0.068
+            ]
+          },
+          {
+            "type": "fallers",
+            "cut": "confetti",
+            "count": 12,
+            "size": [
+              0.03,
+              0.06
+            ]
+          },
+          {
+            "type": "motes",
+            "cut": "disc",
+            "count": 120,
+            "size": [
+              0.01,
+              0.026
+            ],
+            "rise": -0.4
+          }
+        ],
+        "note": "第 2 轮：size 各放大 ≈1.6–1.7×，数量略降防糊"
+      },
+      "crate_LOC": {
+        "x": 6.15,
+        "z": -2.6,
+        "yaw": -0.16,
+        "w": 2.9,
+        "d": 1.8,
+        "h": 0.95,
+        "kind": "prismFold 四面箱壁、roof:'none' 敞口、center:true"
+      },
+      "gift_pile": {
+        "count": 16,
+        "pile_outside": 13,
+        "stacked": 2,
+        "inside_crate": 2,
+        "plus_hero_gift": 1,
+        "scales": [
+          0.3,
+          0.74
+        ],
+        "paints": [
+          "red",
+          "pine",
+          "kraft",
+          "brick",
+          "cream",
+          "darkRed",
+          "rose",
+          "sage"
+        ]
+      },
+      "dance": {
+        "center": [
+          -1.4,
+          2.35
+        ],
+        "half_gap": 0.88,
+        "half_gap_spin": 1.146,
+        "note": "共舞 10.0s 一镜到底（S2 2.5–12.5）：8 段大动作 + 3 次 360° 旋转；两人并排，②双人转圈时整对绕中点转 2π 且半间距 0.88→1.146；③④ 单人旋身只转自己的 yaw（收臂 0.15）",
+        "moves": [
+          {
+            "id": 1,
+            "name": "大摆臂 + 大摇摆",
+            "win": [
+              2.65,
+              2.95,
+              3.45,
+              3.75
+            ],
+            "how": "swayX=0.45·w1·sin((t−2.65)·4.2) 整对平移 ±0.45；roll 同向 ±0.10；外手 out 0.30↔2.05（+1.75·w1·(0.5+0.5 sin)）；headZ +0.06·w1·sin"
+          },
+          {
+            "id": 2,
+            "name": "双人转圈 360°",
+            "win": [
+              3.75,
+              4.05,
+              5.35,
+              5.65
+            ],
+            "how": "pairSpin=2π·sm(4.05,5.35)；gx=Cx−Rh·cos, gz=Cz+Rh·sin；Rh=0.88→1.146（wPair）；内手 out 0.53 fwd 0.10（两手牵在中点 C+0.185）；外手 1.60"
+          },
+          {
+            "id": 3,
+            "name": "G 单人旋身 360°",
+            "win": [
+              5.65,
+              5.9,
+              6.45,
+              6.7
+            ],
+            "how": "spinG=2π·sm(5.90,6.45) 只加 G 的 yaw；收臂 out 0.15（旋转半径 0.73 < 1.20 安全距）；R headY −0.20·wTwG 看着 G"
+          },
+          {
+            "id": 4,
+            "name": "R 单人旋身 360°",
+            "win": [
+              6.7,
+              6.95,
+              7.5,
+              7.75
+            ],
+            "how": "spinR=2π·sm(6.95,7.50) 只加 R 的 yaw；收臂 out 0.15；G headY +0.20·wTwR 看着 R"
+          },
+          {
+            "id": 5,
+            "name": "大跳 + 大跨步",
+            "win": [
+              7.75,
+              8.0,
+              8.6,
+              8.85
+            ],
+            "how": "jump=0.30·w5·abs(sin((t−7.8)·5.4))（两人 +0.30）；G 屈膝 0.28 + 腿 ±0.55（一前一后）；整对前移 0.30；外手 1.20"
+          },
+          {
+            "id": 6,
+            "name": "大侧倾",
+            "win": [
+              8.85,
+              9.15,
+              9.65,
+              9.95
+            ],
+            "how": "向外 roll ±0.30（G 正/R 负）；G 屈膝 0.30 + leanX G −0.20 / R +0.10；外手 2.20；头随之外倾 +0.08"
+          },
+          {
+            "id": 7,
+            "name": "大摆臂 + 换手",
+            "win": [
+              9.95,
+              10.25,
+              10.75,
+              11.05
+            ],
+            "how": "外手 out 0.30→2.05（fwd 0.15）；内手松开到 0.11；roll 同向 ±0.06；头微偏 ±0.05"
+          },
+          {
+            "id": 8,
+            "name": "收势摇摆",
+            "win": [
+              11.05,
+              11.35,
+              11.85,
+              12.15
+            ],
+            "how": "回牵手基准（内手 0.17 fwd 0.26、外手 0.90→0.30），残留 sway ±0.05；12.15 收齐 → 12.55 起步"
+          }
+        ],
+        "antiClip": {
+          "hold_pose": {
+            "inOut": 0.17,
+            "inFwd": 0.26,
+            "note": "手到中点 u≈0.80；间距 1.76 → 两手中心差 0.16（手圆 r0.10 相碰不穿过）"
+          },
+          "spinTuckOut": 0.15,
+          "spinPairInOut": 0.53,
+          "spinPairHalfGap": 1.146,
+          "bigRoll": 0.3,
+          "jumpH": 0.3,
+          "strideLeg": 0.55,
+          "giftHold": 0.72,
+          "holdArms": {
+            "out": 0.2,
+            "fwd": 0.42
+          },
+          "womanLegs": [
+            0,
+            0
+          ],
+          "puppetBack": "mirror（双面印刷，转体背面也是图案）"
+        }
+      },
+      "drifts": {
+        "count": 16,
+        "layers": 3,
+        "note": "6 → 16 处，2 → 3 层叠卡，尺寸放大"
+      },
+      "moon": {
+        "x": -1.6,
+        "y": 13.6,
+        "r": 2.05,
+        "halo_r": 2.8,
+        "note": "原 arc(-9.2,12.9,1.15)"
+      },
+      "ornaments": {
+        "parent": "treeH.pivot（随树轻摆）",
+        "z": {
+          "ornament": 0.6,
+          "bead": 0.5,
+          "bulb": 0.36
+        },
+        "y_range": [
+          2.6,
+          14.2
+        ],
+        "avoid": "按 (u,y) 避让灯串与彼此；星顶 y ≥ 15.05 留空",
+        "counts": {
+          "bauble": 16,
+          "bauble_colors": [
+            "red",
+            "gold",
+            "rose",
+            "cream",
+            "teal",
+            "sage"
+          ],
+          "bell": 5,
+          "bow": 4,
+          "cane": 2,
+          "star": 3,
+          "wreath": 2,
+          "bead_strings": 3,
+          "bead_total": 42
+        },
+        "total": 74,
+        "templates": 16
+      },
+      "bulbs": {
+        "parent": "treeH.pivot",
+        "z": 0.36,
+        "note": "第 2 轮：灯串挂到树牌下并在树形宽度内（treeHW*0.84）"
+      },
+      "gift_pickup_path": {
+        "note": "G 局部系分段路径（两人同 z，过身体平面时 |lx_G| ≥1.27 且 |lx_R| ≥1.27 → 只能走 G 左侧）",
+        "keys": [
+          [
+            0.0,
+            "箱内 GIFT0"
+          ],
+          [
+            0.34,
+            "抬到 y 1.66（原位）"
+          ],
+          [
+            0.56,
+            "滑到 G 左侧 lx −1.45（仍在身后 lz0）"
+          ],
+          [
+            0.84,
+            "绕到身前 lz 0.75"
+          ],
+          [
+            1.0,
+            "进到 G 手里"
+          ]
+        ]
+      },
+      "dance_note_legacy": "第 3 轮（27.0s / 16.0s 共舞 / 12 段）的实现已被 v6 取代；历史见 round3_changes",
+      "celebration": {
+        "range": [
+          21.0,
+          24.5
+        ],
+        "C7": [
+          5.8,
+          6.14,
+          -1.6
+        ],
+        "note": "C7 = S7 相机 target = 画面正中；礼盒中心落在 C7",
+        "flight": {
+          "range": [
+            21.0,
+            22.2
+          ],
+          "from": "rHand（R 手里）",
+          "ctrl": [
+            6.8,
+            4.6,
+            1.2
+          ],
+          "type": "quadratic bezier",
+          "target_y_offset": "C7.y − 0.975·0.66·S7_SCALE（让礼盒中心落在 C7）"
+        },
+        "giftScale": {
+          "from": 1.0,
+          "to": 2.4,
+          "note": "giftH.group.scale = 0.66 × s（高 1.29 → 3.09，约占画面高 17–19%）"
+        },
+        "hover": {
+          "y": "0.07·sin((t−22.2)·3.0)",
+          "yaw": "0.06·sin((t−22.2)·2.1)",
+          "fade_in": [
+            22.2,
+            22.7
+          ]
+        },
+        "title": {
+          "text": "圣诞快乐",
+          "canvas": [
+            2304,
+            768
+          ],
+          "font_size": 470,
+          "range": [
+            22.0,
+            24.5
+          ],
+          "fade_in": [
+            22.0,
+            22.4
+          ],
+          "font": "700 470px \"Kaiti SC\", \"STKaiti\", \"Songti SC\", \"STSong\", \"Hiragino Mincho ProN\", serif",
+          "palette": {
+            "face": "#B23A32",
+            "paper_edge": "#F6F0E6",
+            "cut_edge": "#5A3E2B",
+            "gold": "#E3B25C",
+            "pine": "#2F5A3A",
+            "night": "#22344A"
+          },
+          "style": [
+            "圣诞红剪纸投影 平涂 offset 13k/17k",
+            "深棕厚切边 lineWidth 44k #5A3E2B",
+            "纸白厚边 lineWidth 30k #F6F0E6",
+            "干净实心红纸字面 #B23A32（同色描边 10k 加粗）",
+            "受光侧浅高光 纸白0.26→深棕0.10",
+            "极淡纸纹 α≤0.08 仅在字面内",
+            "顶部雪帽 纸白 #F6F0E6 波浪雪线 + 下沿深棕 0.32 细影"
+          ],
+          "removed": [
+            "多层细描边叠加",
+            "背景光晕",
+            "灯泡 glow",
+            "金色内细线",
+            "名字纸白底衬"
+          ],
+          "decor": {
+            "bulbs": 11,
+            "bulb_colors": [
+              "#E3B25C",
+              "#B23A32",
+              "#F6F0E6"
+            ],
+            "bulb_glow": false,
+            "stars": 5,
+            "snowflakes": 5,
+            "holly": 2
+          },
+          "placement": "相机前 d = 0.5·dist（≈13.5，景深焦面内）；沿相机 up 偏移 0.225·frameH；宽 0.90·frameW；rotateY(π) 正面朝相机",
+          "motion": {
+            "sway": "rotateZ(0.028·sin((t−22.0)·2.5))",
+            "glow": "color 0.95±0.05·sin((t−22.0)·3.2)",
+            "scale_in": "0.84→1"
+          },
+          "material": "MeshBasicMaterial(map=CanvasTexture, transparent, alphaTest 0.02, depthWrite true, toneMapped false, DoubleSide)"
+        },
+        "hold": [
+          24.1,
+          24.5
+        ],
+        "name": {
+          "url_param": "name",
+          "default": "亲爱的",
+          "min_chars": 1,
+          "max_chars": 12,
+          "sanitize": "去空白/控制字符/<> → 按字素截断 12 字 → 空则默认",
+          "canvas": [
+            1536,
+            360
+          ],
+          "font_size": 255,
+          "auto_shrink": "实测宽 > 1335px 时按比例缩小（下限 93px）；12 字实测 111px",
+          "placement": {
+            "offset_frameH": 0.385,
+            "width_frameW": 0.68,
+            "note": "主标题正上方居中，字号小于主标题"
+          },
+          "fade_in": [
+            22.15,
+            22.55
+          ],
+          "same_style": "与主标题完全同款 paperText（红纸字面 #B23A32 + 纸白厚边 #F6F0E6 + 深棕厚切边 #5A3E2B + 浅高光 + 雪帽）；无底衬；两侧小金星 + 小雪花",
+          "example_frame": "christmas-couple-reel_s7-name-example.png（?name=小雅）",
+          "long_name_check": {
+            "text": "一二三四五六七八九十甲乙",
+            "chars": 12,
+            "size_px": 111,
+            "result": "看清、不压标题（与主标题间距 ~0.03 画面高）、不出画",
+            "frame": "christmas-couple-reel_s7-name-long12.png"
+          }
+        }
+      }
+    },
+    "light": {
+      "key": "#ffd9a8",
+      "keyDir": [
+        -0.86,
+        0.62,
+        0.45
+      ],
+      "fill": "#7a90c2",
+      "fillDir": [
+        0.74,
+        0.32,
+        0.5
+      ],
+      "sky": "#455a80",
+      "leak": "#2a2338",
+      "shadowTint": "#2a2438"
+    },
+    "cast": {
+      "G_default": {
+        "puppet": "man",
+        "anchor": "短发 #2B2018 + 松绿毛衣 #2F6B4F + 圣诞红围巾 #B23A32 + 卡其裤 #C9B48E",
+        "height": 4.55
+      },
+      "R_default": {
+        "puppet": "woman",
+        "anchor": "长发 #4A3526 + 米白外套 #F6F0E6 + 干玫瑰围巾 #D9A3A0 + 暗红裙 #7E2622",
+        "height": 4.29
+      },
+      "expressions": [
+        "calm",
+        "smile",
+        "surprised"
+      ],
+      "switch": "?giver=woman 时 G=woman 纸偶、R=man 纸偶，动作/机位/时间码不变"
+    },
+    "shots_3d": [
+      {
+        "id": "S1",
+        "start": 0.0,
+        "end": 2.5,
+        "camera": {
+          "dist": [
+            56.3,
+            53.7
+          ],
+          "pitch": 14,
+          "azim": [
+            0,
+            0.4
+          ],
+          "target": [
+            0.4,
+            7.9,
+            -1.8
+          ],
+          "band": 0.2,
+          "blur": 9
+        },
+        "action": "灯串 0.15–1.85s 逐串点亮；G 侧头看 R（1.3–2.4s headY 0.22 / headZ -0.14）+ 邀请手势 1.0–1.8s（out +0.15 fwd +0.50）"
+      },
+      {
+        "id": "S2",
+        "start": 2.5,
+        "end": 12.5,
+        "camera": {
+          "one_shot": true,
+          "dist": [
+            30.5,
+            28.5
+          ],
+          "pitch": [
+            12,
+            10.5
+          ],
+          "azim": [
+            -6,
+            14
+          ],
+          "target_y": 2.8,
+          "band": 0.17,
+          "blur": 12
+        },
+        "action": "一镜到底共舞 10.0s：① 大摆臂+大摇摆 2.65–3.75；② 双人转圈 360° 3.75–5.65（半间距 0.88→1.146）；③ G 单人旋身 360° 5.65–6.70；④ R 单人旋身 360° 6.70–7.75；⑤ 大跳+大跨步 7.75–8.85；⑥ 大侧倾 8.85–9.95；⑦ 大摆臂+换手 9.95–11.05；⑧ 收势 11.05–12.15"
+      },
+      {
+        "id": "S3",
+        "start": 12.5,
+        "end": 15.0,
+        "camera": {
+          "dist": [
+            30,
+            28
+          ],
+          "pitch": 12,
+          "azim": [
+            4,
+            14
+          ],
+          "band": 0.18,
+          "blur": 11,
+          "rack_focus": [
+            14.15,
+            14.95
+          ]
+        },
+        "action": "12.55–14.9s 并排同进度走向树下收纳箱（间距恒 1.70、同 z）"
+      },
+      {
+        "id": "S4",
+        "start": 15.0,
+        "end": 17.5,
+        "camera": {
+          "a": {
+            "range": [
+              15.0,
+              16.55
+            ],
+            "dist": [
+              23,
+              19
+            ],
+            "pitch": [
+              10,
+              8
+            ],
+            "azim": [
+              14,
+              9
+            ]
+          },
+          "b": {
+            "range": [
+              16.55,
+              17.5
+            ],
+            "dist": [
+              9.4,
+              8.2
+            ],
+            "pitch": 7,
+            "azim": [
+              8,
+              5
+            ],
+            "focus": "gift"
+          },
+          "band": [
+            0.17,
+            0.12
+          ],
+          "blur": [
+            12,
+            15
+          ]
+        },
+        "action": "G 15.35–16.55 蹲下（腿 0.45）；16.0–16.7 礼盒分段路径：抬起 → G 左侧 lx −1.45 → 身前 lz 0.75 → 进手；16.55 硬切礼物微距"
+      },
+      {
+        "id": "S5",
+        "start": 17.5,
+        "end": 19.8,
+        "camera": {
+          "dist": [
+            25.5,
+            16.5
+          ],
+          "push": [
+            18.15,
+            18.95
+          ],
+          "pull": [
+            19.05,
+            19.8
+          ],
+          "pitch": 9,
+          "band": 0.14,
+          "blur": 14
+        },
+        "action": "G 双手递出；18.05–18.55 交接（两人 yaw 0.05 同朝镜头、同 z）；R 18.72–19.42 惊喜 + 18.92 轻跳 0.2；相视"
+      },
+      {
+        "id": "S6",
+        "start": 19.8,
+        "end": 21.0,
+        "camera": {
+          "dist": [
+            47,
+            53.5
+          ],
+          "pitch": 14,
+          "azim": 0.3,
+          "target": [
+            2.6,
+            7.5,
+            -2.0
+          ],
+          "band": 0.2,
+          "blur": 9
+        },
+        "action": "并肩（G 内手 out 0.78 fwd 0.42）；R 抱礼盒；抬头（headX -0.24/-0.26）；灯串 19.9–20.32 微亮"
+      },
+      {
+        "id": "S7",
+        "start": 21.0,
+        "end": 24.5,
+        "camera": {
+          "dist": [
+            53.5,
+            27.0
+          ],
+          "push_after": [
+            22.2,
+            24.1,
+            1.5
+          ],
+          "pitch": [
+            14,
+            8
+          ],
+          "azim": [
+            0.3,
+            0
+          ],
+          "target": [
+            5.8,
+            6.14,
+            -1.6
+          ],
+          "band": 0.24,
+          "ramp": 0.3,
+          "blur": 8,
+          "hold": [
+            24.1,
+            24.5
+          ]
+        },
+        "action": "21.0–22.2 礼盒从 R 手里飞起 → 画面正中（居中、放大 2.4×、悬停）；22.0–24.5 上方居中「圣诞快乐」纸艺大字（红字金边+积雪+灯串/星/雪花/冬青+光晕，轻摇+亮度呼吸）；纸屑/纸雪；24.1–24.5 定格"
+      }
+    ],
+    "render": {
+      "tool": "xikhar/papercraft scripts/capture.py（MIT）",
+      "command_default": "python capture.py <christmas-scene> \"christmas-couple-reel:timeline=24.5,24\" --size reel --out . --verify-frames 4",
+      "command_giver_woman": "python capture.py <christmas-scene> \"christmas-couple-reel-giver-woman:timeline=24.5,24\" --page \"index.html?giver=woman\" --size reel --out . --verify-frames 3",
+      "output": {
+        "video": {
+          "codec": "h264",
+          "pix_fmt": "yuv420p",
+          "profile": "high",
+          "size": "1080x1920",
+          "fps": 24,
+          "frames": 588,
+          "duration_sec": 24.5
+        },
+        "audio": {
+          "codec": "aac",
+          "sample_rate": 48000,
+          "channels": 2,
+          "layout": "stereo",
+          "nb_frames": 1150,
+          "duration_sec": 24.5,
+          "content": "silence (anullsrc)"
+        },
+        "faststart": true,
+        "size_bytes": {
+          "christmas-couple-reel.mp4": 62956306,
+          "christmas-couple-reel-giver-woman.mp4": 62748732
+        }
+      },
+      "measured": {
+        "build_ms": 17511,
+        "prints": 173,
+        "mpx": 3.4,
+        "render_seconds": 34.07,
+        "fps_encode": 17,
+        "pieces": 35
+      },
+      "requires": [
+        "python3",
+        "playwright (python package)",
+        "Google Chrome (channel=chrome)",
+        "ffmpeg/ffprobe"
+      ]
+    },
+    "qa_frames": {
+      "dirs": [
+        "christmas-couple-reel_qa",
+        "christmas-couple-reel-giver-woman_qa"
+      ],
+      "times_sec": [
+        0.0,
+        1.25,
+        6.5,
+        13.75,
+        16.3,
+        18.65,
+        20.4,
+        21.8,
+        23.6,
+        24.45
+      ],
+      "naming": "q00_first_0.00s.png ... q09_last_24.45s.png",
+      "labels": [
+        "first",
+        "S1 mid",
+        "S2 mid",
+        "S3 mid",
+        "S4 mid",
+        "S5 mid",
+        "S6 mid",
+        "S7 gift flight",
+        "S7 title+name(亲爱的)",
+        "last"
+      ],
+      "extra": [
+        "christmas-couple-reel_s7-name-example.png（?name=小雅，同款纸艺无底衬）",
+        "christmas-couple-reel_s7-name-long12.png（?name=一二三四五六七八九十甲乙）"
+      ]
+    },
+    "shots_sec": [
+      0,
+      2.5,
+      12.5,
+      15.0,
+      17.5,
+      19.8,
+      21.0,
+      24.5
+    ],
+    "round2_changes": [
+      "1 雪更大：disc size 0.032–0.075（×1.7，count 170）、flake 0.030–0.068、confetti 0.03–0.06、motes 0.010–0.026（×1.6，count 120）",
+      "2 零穿模：共舞并排恒距 1.76 + 成对小圈；举臂只用外侧手 2.15；侧倾向外 ±0.2；女生腿不转；髋 z −0.12；arm out ≥0.20；礼盒 GIFT_HOLD 0.72 + 拿礼 out 0.20 fwd 0.42；取礼分段绕行（|lx|≥1.27 过身体平面）；交接同 z 同 yaw；S7 揽肩 out 0.78 fwd 0.42",
+      "3 树饰 74 件：彩球 16（6 色）/ 铃铛 5 / 蝴蝶结 4 / 拐杖糖 2 / 小星星 3 / 花环 2 / 珠串 3 道（42 珠），挂 treeH.pivot，z 0.60（珠 0.50），避让灯串与星顶",
+      "审计：153 采样（0.125s）× 2 类检查 = 0 issue，0 page error（min root gap 1.700）"
+    ],
+    "qa_audit": {
+      "method": "page.evaluate: restart(); step(t, 2) → three.js 世界坐标 → 换算到纸偶 body 局部系（body 带 rollZ/leanX）",
+      "frames": 588,
+      "samples": 589,
+      "step_sec": 0.0416666667,
+      "t_max": 24.5,
+      "checks": [
+        "arm 5-point sweep (ly 1.10/0.80/0.50/0.22/0.0) vs partner body (torso+head)",
+        "arm forearm/hand (ly ≤0.50) vs own torso/head/skirt",
+        "arm-arm G×R (ly ≥0.35) min distance ≥ 0.14",
+        "gift box (scale-aware, 50 sampled points/puppet) vs G/R body",
+        "hand vs gift plane |lx|<0.75, |lz|<0.09",
+        "root vs crate / 15 pile boxes / 2 tree planes",
+        "gift vs pile boxes (scale-aware) / tree plane"
+      ],
+      "issues": 0,
+      "min_root_gap": 1.7,
+      "page_errors": 0,
+      "note": "第 7 轮字效改动后复跑：589 采样 0 issue"
+    },
+    "round3_changes": [
+      "1 时间线 19.0s → 27.0s：S1 0–2.5｜S2 2.5–10.5(8.0)｜S3 10.5–18.5(8.0)｜S4 18.5–21.0｜S5 21.0–23.5｜S6 23.5–25.8｜S7 25.8–27.0；共舞 8.0s → 16.0s",
+      "2 舞蹈 12 段动作（MV 窗口）：①牵手摇摆 ②并肩波浪摆 ③绕小圈 ④举臂转圈 ⑤换手 ⑥下腰侧倾 ⑦踮脚对视 ⑧小踢腿 ⑨轻跳 ⑩拉手旋转 ⑪展臂亮相 ⑫收势摇摆",
+      "3 全片 648 帧逐帧（1/24s）body-frame 审计 0 issue（手臂 5 点扫查 + 手臂互穿 + 礼盒穿身/穿手 + 道具）",
+      "4 修掉：S5 取礼礼盒穿 R 身体（改走 G 左侧 lx −1.45）、牵手两臂互穿（内手 0.30→0.17）、⑪展臂两内臂交叉（只展外手）、扭身 0.22→0.18、礼盒静止 yaw 对齐收纳箱",
+      "5 重渲两支 27.0s mp4（648 帧 + AAC 48k stereo 静音轨）+ 新时间码 _qa 抽帧"
+    ],
+    "round4_changes": [
+      "1 时间线：27.0s → 21.0s / 504 帧 / 6 镜（S1 0–2.5｜S2 共舞 2.5–12.5(10.0s)｜S3 12.5–15.0｜S4 15.0–17.5｜S5 17.5–19.8｜S6 19.8–21.0）；shots [0,2.5,12.5,15.0,17.5,19.8,21.0]",
+      "2 共舞 16.0s → 10.0s，8 段大动作：①大摆臂+大摇摆 ②双人转圈 360° ③G 单人旋身 360° ④R 单人旋身 360° ⑤大跳+大跨步 ⑥大侧倾 ⑦大摆臂+换手 ⑧收势",
+      "3 共舞一镜到底：删掉原 S3 共舞微距/S3 镜头；S2 2.5–12.5 双人中景连续（azim −6°→+14°, dist 30.5→28.5, pitch 12°→10.5°），不切、不推成特写",
+      "4 纸偶改双面印刷 back:'mirror'（360° 旋转时背面也有图案；打印 198→173 次）",
+      "5 全片 504 帧逐帧（1/24s）body-frame 审计 0 issue；重渲两支 21.0s mp4（504 帧 + AAC 48k stereo 静音轨）+ 新时间码 _qa 抽帧"
+    ],
+    "round5_changes": [
+      "1 时间线 21.0s → 24.5s / 588 帧 / 7 镜：新增 S7 庆祝 21.0–24.5（3.5s）；shots [0,2.5,12.5,15.0,17.5,19.8,21.0,24.5]；HOLD 20.6 → 24.1",
+      "2 21.0–22.2 礼盒从 R 手里飞起 → 画面正中 C7 (5.8,6.14,−1.6)（居中、放大 2.4×、悬停）：二次贝塞尔 + 控制点 (6.8,4.6,1.2) + gp.s 1→2.4 + 悬停轻浮/微摆",
+      "3 22.0–24.5 上方居中「圣诞快乐」纸艺大字：canvas 2D 1536×512 贴图 → 透明面片贴在相机前半程（景深焦面内不糊）；红字金边 + 顶部积雪 + 灯串 + 星星 + 雪花 + 冬青 + 暖金光晕；淡入 + 轻摇 + 亮度呼吸",
+      "4 S6 改为 19.8–21.0 纯回全景（去掉旧 HOLD）；S7 相机 21.0–22.2 推近中景（dist 53.5→27），22.2 后缓推 1.5，24.1–24.5 定格",
+      "5 全片 588 帧逐帧（1/24s）body-frame 审计 0 issue（礼盒检查升级为比例感知：50 点/人 × G/R 身体盒）；两支 24.5s mp4 重渲（588 帧 + AAC 48k stereo 静音轨）+ _qa 抽帧含 S7"
+    ],
+    "round6_changes": [
+      "1 标题改纸艺同风格：Kaiti SC / Songti SC 衬线笔锋（700 310px）；场景纸色 #B23A32/#7E2622/#E3B25C/#F6F0E6/#5A3E2B；剪纸层叠（深棕纸影→暗红剪影→暖金边→红字）+ 细暗切边 + 受光高光 + 纸纹颗粒 + 顶部雪帽；哑光纸光（去掉亮面渐变与强光晕）；灯串/星/雪花/冬青统一纸艺",
+      "2 新增 ?name= 接收礼物者名字（1–12 字，默认「亲爱的」）；S7 在「圣诞快乐」正上方居中显示（同款纸艺、字号更小，独立 nameMesh；宽 0.60·frameW，中心 0.385·frameH）",
+      "3 默认名重渲两支 24.5s mp4（588 帧 + AAC 静音轨）；另出示例名「小雅」S7 帧 christmas-couple-reel_s7-name-example.png",
+      "4 全片 589 采样（588 帧 + t=24.5）逐帧穿模审计 0 issue；时间线/镜数不变（24.5s / 588 帧 / 7 镜）",
+      "5 R7-03：名字加哑光纸白底衬（圆角纸牌 + 纸纹 + 深棕切边 + 暖金细线 + 两端金星）+ auto_shrink 放宽到 890px/下限 62px + 名字层 0.64·frameW；新增 12 字长名抽检帧 christmas-couple-reel_s7-name-long12.png"
+    ],
+    "round7_changes": [
+      "1 去掉名字的纸白底衬（plate）→ 名字与「圣诞快乐」完全同款 paperText，仅字号更小",
+      "2 轮廓优先字效：干净实心红纸字面 #B23A32 + 纸白厚边 #F6F0E6 (30k) + 深棕厚切边 #5A3E2B (44k) + 受光浅高光 + 顶部雪帽；删除多层细描边/背景光晕/灯泡 glow/金色细线；纸纹 α≤0.08 仅在字面内",
+      "3 画布与字号加大：标题 2304×768 / 字号 470（~2.4× 超采样）；名字 1536×360 / 字号 255（12 字缩到 111）；名字层宽 0.68·frameW",
+      "4 重渲两支 24.5s mp4（588 帧 + AAC 静音轨）+ 更新 小雅 / 12 字长名 示例帧；589 采样逐帧审计 0 issue；时间线/镜数不变"
+    ]
+  },
+  "round1_changes": [
+    "1 天空小雪：life box 覆盖到天空（w4.6 d4.0 h5.2 × 4.4 = 20×17.6×22.9），fallers 230 disc + 26 flake + 12 confetti + 130 motes",
+    "2 地面积雪：drift 6→16 处、每处 2→3 层叠卡、尺寸放大；印刷地面加 9 块撕边积雪斑块",
+    "3 月亮：arc(-9.2,12.9,1.15) → arc(-1.6,13.6,2.05)（半径 ×1.78，移到画面中间偏左）+ 月晕",
+    "4 共舞 4.0s→8.0s（总 19.0s）：① 摇摆 ② 举臂转圈 ③ 换手 ④ 下腰/侧倾 ⑤ 踮脚+对视 ⑥ 踢腿；S2 2.5–6.5，S3 6.5–10.5",
+    "5 礼物堆 2→16 件（PILE 15 + 主角 1）：大小 0.30–0.74 / 8 配色 / 2 处叠放 / 2 件在箱内",
+    "6 LOC 从左侧木桌 → 树下木收纳箱（prismFold 敞口）；END G(5.00,-1.30) R(7.15,-0.72)；S4/S5/S6/S7 机位重排"
+  ],
+  "round2_changes": [
+    "1 雪更大：disc size 0.032–0.075（×1.7，count 170）、flake 0.030–0.068、confetti 0.03–0.06、motes 0.010–0.026（×1.6，count 120）",
+    "2 零穿模：共舞并排恒距 1.76 + 成对小圈；举臂只用外侧手 2.15；侧倾向外 ±0.2；女生腿不转；髋 z −0.12；arm out ≥0.20；礼盒 GIFT_HOLD 0.72 + 拿礼 out 0.20 fwd 0.42；取礼分段绕行（|lx|≥1.27 过身体平面）；交接同 z 同 yaw；S7 揽肩 out 0.78 fwd 0.42",
+    "3 树饰 74 件：彩球 16（6 色）/ 铃铛 5 / 蝴蝶结 4 / 拐杖糖 2 / 小星星 3 / 花环 2 / 珠串 3 道（42 珠），挂 treeH.pivot，z 0.60（珠 0.50），避让灯串与星顶",
+    "审计：153 采样（0.125s）× 2 类检查 = 0 issue，0 page error（min root gap 1.700）"
+  ],
+  "round3_changes": [
+    "1 时间线 19.0s → 27.0s：S1 0–2.5｜S2 2.5–10.5(8.0)｜S3 10.5–18.5(8.0)｜S4 18.5–21.0｜S5 21.0–23.5｜S6 23.5–25.8｜S7 25.8–27.0；共舞 8.0s → 16.0s",
+    "2 舞蹈 12 段动作（MV 窗口）：①牵手摇摆 ②并肩波浪摆 ③绕小圈 ④举臂转圈 ⑤换手 ⑥下腰侧倾 ⑦踮脚对视 ⑧小踢腿 ⑨轻跳 ⑩拉手旋转 ⑪展臂亮相 ⑫收势摇摆",
+    "3 全片 648 帧逐帧（1/24s）body-frame 审计 0 issue（手臂 5 点扫查 + 手臂互穿 + 礼盒穿身/穿手 + 道具）",
+    "4 修掉：S5 取礼礼盒穿 R 身体（改走 G 左侧 lx −1.45）、牵手两臂互穿（内手 0.30→0.17）、⑪展臂两内臂交叉（只展外手）、扭身 0.22→0.18、礼盒静止 yaw 对齐收纳箱",
+    "5 重渲两支 27.0s mp4（648 帧 + AAC 48k stereo 静音轨）+ 新时间码 _qa 抽帧"
+  ],
+  "round4_changes": [
+    "1 时间线：27.0s → 21.0s / 504 帧 / 6 镜（S1 0–2.5｜S2 共舞 2.5–12.5(10.0s)｜S3 12.5–15.0｜S4 15.0–17.5｜S5 17.5–19.8｜S6 19.8–21.0）；shots [0,2.5,12.5,15.0,17.5,19.8,21.0]",
+    "2 共舞 16.0s → 10.0s，8 段大动作：①大摆臂+大摇摆 ②双人转圈 360° ③G 单人旋身 360° ④R 单人旋身 360° ⑤大跳+大跨步 ⑥大侧倾 ⑦大摆臂+换手 ⑧收势",
+    "3 共舞一镜到底：删掉原 S3 共舞微距/S3 镜头；S2 2.5–12.5 双人中景连续（azim −6°→+14°, dist 30.5→28.5, pitch 12°→10.5°），不切、不推成特写",
+    "4 纸偶改双面印刷 back:'mirror'（360° 旋转时背面也有图案；打印 198→173 次）",
+    "5 全片 504 帧逐帧（1/24s）body-frame 审计 0 issue；重渲两支 21.0s mp4（504 帧 + AAC 48k stereo 静音轨）+ 新时间码 _qa 抽帧"
+  ],
+  "round5_changes": [
+    "1 时间线 21.0s → 24.5s / 588 帧 / 7 镜：新增 S7 庆祝 21.0–24.5（3.5s）；shots [0,2.5,12.5,15.0,17.5,19.8,21.0,24.5]；HOLD 20.6 → 24.1",
+    "2 21.0–22.2 礼盒从 R 手里飞起 → 画面正中 C7 (5.8,6.14,−1.6)（居中、放大 2.4×、悬停）：二次贝塞尔 + 控制点 (6.8,4.6,1.2) + gp.s 1→2.4 + 悬停轻浮/微摆",
+    "3 22.0–24.5 上方居中「圣诞快乐」纸艺大字：canvas 2D 1536×512 贴图 → 透明面片贴在相机前半程（景深焦面内不糊）；红字金边 + 顶部积雪 + 灯串 + 星星 + 雪花 + 冬青 + 暖金光晕；淡入 + 轻摇 + 亮度呼吸",
+    "4 S6 改为 19.8–21.0 纯回全景（去掉旧 HOLD）；S7 相机 21.0–22.2 推近中景（dist 53.5→27），22.2 后缓推 1.5，24.1–24.5 定格",
+    "5 全片 588 帧逐帧（1/24s）body-frame 审计 0 issue（礼盒检查升级为比例感知：50 点/人 × G/R 身体盒）；两支 24.5s mp4 重渲（588 帧 + AAC 48k stereo 静音轨）+ _qa 抽帧含 S7"
+  ],
+  "round6_changes": [
+    "1 标题改纸艺同风格：Kaiti SC / Songti SC 衬线笔锋（700 310px）；场景纸色 #B23A32/#7E2622/#E3B25C/#F6F0E6/#5A3E2B；剪纸层叠（深棕纸影→暗红剪影→暖金边→红字）+ 细暗切边 + 受光高光 + 纸纹颗粒 + 顶部雪帽；哑光纸光（去掉亮面渐变与强光晕）；灯串/星/雪花/冬青统一纸艺",
+    "2 新增 ?name= 接收礼物者名字（1–12 字，默认「亲爱的」）；S7 在「圣诞快乐」正上方居中显示（同款纸艺、字号更小，独立 nameMesh；宽 0.60·frameW，中心 0.385·frameH）",
+    "3 默认名重渲两支 24.5s mp4（588 帧 + AAC 静音轨）；另出示例名「小雅」S7 帧 christmas-couple-reel_s7-name-example.png",
+    "4 全片 589 采样（588 帧 + t=24.5）逐帧穿模审计 0 issue；时间线/镜数不变（24.5s / 588 帧 / 7 镜）"
+  ],
+  "round7_changes": [
+    "1 去掉名字的纸白底衬（plate）→ 名字与「圣诞快乐」完全同款 paperText，仅字号更小",
+    "2 轮廓优先字效：干净实心红纸字面 #B23A32 + 纸白厚边 #F6F0E6 (30k) + 深棕厚切边 #5A3E2B (44k) + 受光浅高光 + 顶部雪帽；删除多层细描边/背景光晕/灯泡 glow/金色细线；纸纹 α≤0.08 仅在字面内",
+    "3 画布与字号加大：标题 2304×768 / 字号 470（~2.4× 超采样）；名字 1536×360 / 字号 255（12 字缩到 111）；名字层宽 0.68·frameW",
+    "4 重渲两支 24.5s mp4（588 帧 + AAC 静音轨）+ 更新 小雅 / 12 字长名 示例帧；589 采样逐帧审计 0 issue；时间线/镜数不变"
+  ]
+}

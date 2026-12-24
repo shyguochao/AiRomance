@@ -1,0 +1,290 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>圣诞树下的礼物 · 7 镜 blocking 草图（christmas-couple-dance-video）</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%23E3B25C' d='M12 2l1.8 6.2L20 10l-6.2 1.8L12 18l-1.8-6.2L4 10l6.2-1.8z'/%3E%3C/svg%3E" />
+<style>
+  :root{
+    --snow:#F6F0E6; --paper:#EFE6D6; --pine-d:#1F4A3A; --pine:#2F6B4F; --sage:#8FB39A;
+    --red:#B23A32; --red-d:#7E2622; --brick:#C9614B; --gold:#E3B25C; --candle:#F2D08A;
+    --kraft:#A87C55; --brown:#5A3E2B; --night:#22344A; --night-2:#2E4756; --rose:#D9A3A0;
+    --ink:#2B2521;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;height:100%;background:#1a2836;font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Noto Sans SC","Segoe UI",sans-serif;color:var(--snow)}
+  .wrap{min-height:100%;display:flex;align-items:center;justify-content:center;gap:24px;padding:16px;flex-wrap:wrap}
+  .phone{width:min(360px,92vw);aspect-ratio:9/16;position:relative;border-radius:18px;overflow:hidden;box-shadow:0 20px 50px rgba(0,0,0,.45);background:var(--night)}
+  svg#stage{display:block;width:100%;height:100%}
+  .cap{position:absolute;left:0;right:0;bottom:0;padding:14px 16px 16px;background:linear-gradient(transparent,rgba(20,30,42,.86) 46%);font-size:13px;line-height:1.5}
+  .cap b{font-size:14px;letter-spacing:.02em}
+  .cap .time{opacity:.75;margin-left:6px;font-variant-numeric:tabular-nums}
+  .bar{height:4px;border-radius:4px;background:rgba(246,240,230,.22);margin-top:8px;overflow:hidden}
+  .bar i{display:block;height:100%;width:0;background:var(--gold);border-radius:4px}
+  .side{width:min(300px,92vw);font-size:13px;line-height:1.65}
+  .side h1{font-size:16px;margin:0 0 6px;letter-spacing:.03em}
+  .side p{margin:0 0 10px;opacity:.8}
+  .side ol{margin:0 0 12px;padding-left:18px;opacity:.85}
+  .side li[aria-current="true"]{color:var(--gold);opacity:1}
+  .btns{display:flex;gap:8px;flex-wrap:wrap}
+  button{font:600 13px/1 inherit;color:var(--ink);background:var(--snow);border:0;border-radius:999px;padding:10px 16px;cursor:pointer}
+  button:disabled{opacity:.45;cursor:default}
+  a{color:var(--gold)}
+  /* ---- 纸片 / 定格动作 ---- */
+  #couple{transition:transform 1.1s cubic-bezier(.2,.8,.2,1);transform-origin:150px 470px}
+  #stage[data-beat="2"] #couple{animation:waltz 4s linear both;transform:translate(6px,0)}
+  #stage[data-beat="3"] #couple{animation:waltz 2s ease-out both;transform:translate(6px,0)}
+  #stage[data-beat="4"] #couple{transform:translate(-34px,0)}
+  #stage[data-beat="5"] #couple{transform:translate(-34px,0)}
+  #stage[data-beat="6"] #couple{transform:translate(-30px,0)}
+  #stage[data-beat="7"] #couple{transform:translate(-14px,0)}
+  @keyframes waltz{0%{transform:rotate(0) translate(6px,0)}100%{transform:rotate(360deg) translate(6px,0)}}
+  #tableGift{transition:opacity .3s, transform .5s}
+  #stage[data-beat="5"] #tableGift{transform:translate(0,-8px)}
+  #stage[data-beat="6"] #tableGift,#stage[data-beat="7"] #tableGift{opacity:0}
+  #heldGift{opacity:0;transition:opacity .35s .35s}
+  #stage[data-beat="6"] #heldGift,#stage[data-beat="7"] #heldGift{opacity:1}
+  #confetti{opacity:0;transition:opacity .3s}
+  #stage[data-beat="6"] #confetti{opacity:1}
+  .light{animation:twinkle 2.2s ease-in-out infinite alternate}
+  .light:nth-of-type(2n){animation-delay:.5s}
+  .light:nth-of-type(3n){animation-delay:1.1s}
+  @keyframes twinkle{from{opacity:.35}to{opacity:1}}
+  #star{animation:star 2.6s ease-in-out infinite alternate}
+  @keyframes star{from{opacity:.75}to{opacity:1}}
+  .flake{animation:fall linear infinite}
+  @keyframes fall{from{transform:translateY(-12px)}to{transform:translateY(470px)}}
+  @media (prefers-reduced-motion: reduce){
+    .light,#star,.flake{animation:none}
+    #couple,#tableGift,#heldGift{transition:none;animation:none}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="phone">
+    <svg id="stage" data-beat="1" viewBox="0 0 360 640" role="img" aria-label="圣诞树下情侣共舞送礼 7 镜 blocking 草图">
+      <defs>
+        <pattern id="grain" width="9" height="9" patternUnits="userSpaceOnUse">
+          <circle cx="2" cy="2" r="0.7" fill="#F6F0E6" opacity=".07"/>
+          <circle cx="6" cy="6" r="0.6" fill="#F6F0E6" opacity=".05"/>
+        </pattern>
+        <!-- 男生纸偶（脚在 0,0） -->
+        <g id="puppet-man">
+          <rect x="-11" y="-34" width="9" height="34" rx="3" fill="#3d3a36"/>
+          <rect x="2" y="-34" width="9" height="34" rx="3" fill="#3d3a36"/>
+          <rect x="-13" y="-8" width="13" height="8" rx="3" fill="#5A3E2B"/>
+          <rect x="0" y="-8" width="13" height="8" rx="3" fill="#5A3E2B"/>
+          <path d="M-17 -34 C-17 -58 -9 -66 0 -66 C9 -66 17 -58 17 -34 Z" fill="#2F6B4F"/>
+          <path d="M-15 -56 Q0 -48 15 -56 L14 -46 Q0 -38 -14 -46 Z" fill="#B23A32"/>
+          <path d="M8 -50 L14 -30 L8 -29 L4 -48 Z" fill="#7E2622"/>
+          <circle cx="0" cy="-78" r="15" fill="#F3D9C4"/>
+          <path d="M-14 -80 C-15 -93 -7 -96 0 -96 C7 -96 15 -93 14 -80 C10 -88 5 -90 0 -90 C-5 -90 -10 -88 -14 -80 Z" fill="#3B2B22"/>
+          <circle cx="-5" cy="-78" r="1.5" fill="#2B2521"/><circle cx="5" cy="-78" r="1.5" fill="#2B2521"/>
+          <path d="M-4 -72 Q0 -69 4 -72" fill="none" stroke="#5A3E2B" stroke-width="1.4" stroke-linecap="round"/>
+        </g>
+        <!-- 女生纸偶（脚在 0,0） -->
+        <g id="puppet-woman">
+          <path d="M-16 -86 C-18 -100 -8 -104 0 -104 C8 -104 18 -100 16 -86 L18 -32 L-18 -32 Z" fill="#4A3526"/>
+          <rect x="-10" y="-34" width="8" height="34" rx="3" fill="#5A3E2B" opacity=".9"/>
+          <rect x="2" y="-34" width="8" height="34" rx="3" fill="#5A3E2B" opacity=".9"/>
+          <rect x="-12" y="-8" width="12" height="8" rx="3" fill="#7E2622"/>
+          <rect x="0" y="-8" width="12" height="8" rx="3" fill="#7E2622"/>
+          <path d="M-16 -34 C-16 -58 -8 -66 0 -66 C8 -66 16 -58 16 -34 Z" fill="#F6F0E6"/>
+          <path d="M-14 -56 Q0 -48 14 -56 L13 -47 Q0 -39 -13 -47 Z" fill="#D9A3A0"/>
+          <path d="M9 -50 L14 -30 L9 -29 L5 -48 Z" fill="#B5837F"/>
+          <circle cx="0" cy="-78" r="14" fill="#F3D9C4"/>
+          <path d="M-14 -80 C-15 -92 -7 -96 0 -96 C7 -96 15 -92 14 -80 C10 -88 5 -90 0 -90 C-5 -90 -10 -88 -14 -80 Z" fill="#4A3526"/>
+          <circle cx="-5" cy="-78" r="1.5" fill="#2B2521"/><circle cx="5" cy="-78" r="1.5" fill="#2B2521"/>
+          <path d="M-4 -72 Q0 -69 4 -72" fill="none" stroke="#5A3E2B" stroke-width="1.4" stroke-linecap="round"/>
+        </g>
+        <!-- 礼物盒（中心在 0,0） -->
+        <g id="giftbox">
+          <rect x="-15" y="-11" width="30" height="22" rx="2" fill="#B23A32"/>
+          <rect x="-15" y="-11" width="30" height="6" rx="2" fill="#7E2622"/>
+          <rect x="-2" y="-11" width="4" height="22" fill="#E3B25C"/>
+          <path d="M0 -11 C-8 -19 -13 -14 -6 -10 C-3 -9 0 -11 0 -11 Z M0 -11 C8 -19 13 -14 6 -10 C3 -9 0 -11 0 -11 Z" fill="#E3B25C"/>
+        </g>
+      </defs>
+
+      <!-- 夜色纸底 -->
+      <rect width="360" height="640" fill="#22344A"/>
+      <rect width="360" height="640" fill="#2E4756" opacity=".55"/>
+      <rect width="360" height="640" fill="url(#grain)"/>
+      <!-- 纸雪地面（3 层） -->
+      <path d="M0 452 Q70 436 140 448 T290 442 T360 448 L360 640 L0 640 Z" fill="#2E4756"/>
+      <path d="M0 470 Q80 450 160 464 T300 458 T360 466 L360 640 L0 640 Z" fill="#EFE6D6"/>
+      <path d="M0 492 Q90 474 172 486 T300 482 T360 488 L360 640 L0 640 Z" fill="#F6F0E6"/>
+      <ellipse cx="152" cy="470" rx="74" ry="9" fill="#0d1a26" opacity=".26"/>
+
+      <!-- 圣诞树：层叠松绿纸片 + 灯串 + 树顶星 -->
+      <g id="tree">
+        <rect x="243" y="404" width="14" height="38" rx="3" fill="#5A3E2B"/>
+        <path d="M250 296 L212 392 L288 392 Z" fill="#1F4A3A"/>
+        <path d="M250 258 L208 348 L292 348 Z" fill="#2F6B4F"/>
+        <path d="M250 222 L212 304 L288 304 Z" fill="#1F4A3A"/>
+        <path d="M250 190 L216 262 L284 262 Z" fill="#2F6B4F"/>
+        <path d="M250 160 L220 216 L280 216 Z" fill="#1F4A3A"/>
+        <g fill="#E3B25C">
+          <circle class="light" cx="232" cy="300" r="3"/><circle class="light" cx="268" cy="312" r="3"/>
+          <circle class="light" cx="240" cy="268" r="3"/><circle class="light" cx="262" cy="252" r="3"/>
+          <circle class="light" cx="236" cy="228" r="2.6"/><circle class="light" cx="262" cy="220" r="2.6"/>
+          <circle class="light" cx="248" cy="196" r="2.4"/><circle class="light" cx="256" cy="176" r="2.2"/>
+        </g>
+        <path id="star" d="M250 128 l3.4 10.8 L264 142 l-10.6 3.6 L250 156 l-3.4-10.4 L236 142 l10.6-3.2 z" fill="#F2D08A"/>
+      </g>
+
+      <!-- 礼物存放处：小木桌（左后景） -->
+      <g id="table">
+        <rect x="40" y="418" width="96" height="10" rx="3" fill="#A87C55"/>
+        <rect x="46" y="428" width="8" height="38" fill="#5A3E2B"/>
+        <rect x="122" y="428" width="8" height="38" fill="#5A3E2B"/>
+        <rect x="40" y="418" width="96" height="3" fill="#C79A6B" opacity=".7"/>
+        <use id="tableGift" href="#giftbox" transform="translate(86 406)"/>
+      </g>
+
+      <!-- 情侣纸偶：G 左 / R 右（?giver=woman 时互换） -->
+      <g id="couple">
+        <use id="slot-G" href="#puppet-man" transform="translate(132 470)"/>
+        <use id="slot-R" href="#puppet-woman" transform="translate(180 470)"/>
+        <g id="heldGift"><use href="#giftbox" transform="translate(160 446)"/></g>
+      </g>
+
+      <!-- S6 纸屑 / 折纸星片 -->
+      <g id="confetti" fill="#E3B25C">
+        <rect x="118" y="300" width="5" height="5" transform="rotate(18 120 302)"/>
+        <rect x="160" y="268" width="4" height="4" fill="#D9A3A0" transform="rotate(32 162 270)"/>
+        <rect x="196" y="312" width="5" height="5" fill="#B23A32" transform="rotate(-20 198 314)"/>
+        <rect x="142" y="332" width="4" height="4" transform="rotate(40 144 334)"/>
+        <rect x="208" y="352" width="4" height="4" fill="#F2D08A" transform="rotate(14 210 354)"/>
+        <path d="M150 286 l2 6 6 2 -6 2 -2 6 -2 -6 -6 -2 6 -2 z" fill="#F6F0E6"/>
+        <path d="M180 326 l1.6 5 5 1.6 -5 1.6 -1.6 5 -1.6 -5 -5 -1.6 5 -1.6 z" fill="#F2D08A"/>
+      </g>
+
+      <!-- 纸雪 -->
+      <g id="snow" fill="#F6F0E6">
+        <circle class="flake" cx="40" cy="60" r="2.4" style="animation-duration:9s;animation-delay:-1s"/>
+        <circle class="flake" cx="96" cy="20" r="1.8" style="animation-duration:11s;animation-delay:-4s"/>
+        <circle class="flake" cx="150" cy="90" r="2.6" style="animation-duration:10s;animation-delay:-2s"/>
+        <circle class="flake" cx="206" cy="40" r="1.6" style="animation-duration:12s;animation-delay:-6s"/>
+        <circle class="flake" cx="264" cy="70" r="2.2" style="animation-duration:9.5s;animation-delay:-3s"/>
+        <circle class="flake" cx="318" cy="30" r="2" style="animation-duration:11.5s;animation-delay:-5s"/>
+        <circle class="flake" cx="336" cy="110" r="1.7" style="animation-duration:10.5s;animation-delay:-7s"/>
+      </g>
+    </svg>
+    <div class="cap">
+      <div><b id="cap-title">S1 · 圣诞树全景</b><span class="time" id="cap-time">0.0–2.5s</span></div>
+      <div id="cap-sub" style="opacity:.78">blocking 草图 · 只对齐构图 / 时码 / 配色，不是成片</div>
+      <div class="bar"><i id="cap-bar"></i></div>
+    </div>
+  </div>
+
+  <div class="side">
+    <h1>圣诞情侣纸艺短片 · 7 镜 blocking</h1>
+    <p>这是 <b>构图 / 时间码 / 配色</b> 的绑定草图：不是最终成片。真正出片走 <code>references/papercraft-adaptation.md</code>（papercraft 的 popup-3d + <code>capture.py</code>）；提示词见 <code>prepare_brief.py</code> 产出的 <code>prompt.md</code>。</p>
+    <ol id="shot-list"></ol>
+    <div class="btns">
+      <button id="btn-play" type="button">重播</button>
+      <button id="btn-pause" type="button">暂停</button>
+      <button id="btn-giver" type="button">切换 女→男</button>
+    </div>
+    <p style="margin-top:12px">参考：<code>references/storyboard.md</code> · <code>references/inputs.md</code> · <code>references/qa-checklist.md</code> · <code>references/papercraft-adaptation.md</code></p>
+  </div>
+</div>
+
+<script>
+(function () {
+  var BEATS = [
+    { id: 'S1', start: 0.0, end: 2.5, title: '圣诞树全景', sub: '灯串逐段亮起 · 纸雪缓落 · G 侧头看 R 伸手邀请' },
+    { id: 'S2', start: 2.5, end: 4.5, title: '树下共舞 · 起势', sub: 'G 牵起 R 的手 · 踏出第一步 · 旋转第一圈' },
+    { id: 'S3', start: 4.5, end: 6.5, title: '共舞特写 · 旋转 · 对视', sub: '交握的纸手 · 裙摆 · 纸雪 · 对视一笑（换「笑」表情片）' },
+    { id: 'S4', start: 6.5, end: 9.0, title: '携手走向礼物存放处', sub: '牵手侧向跟拍 · 到存放处前停下 · 焦点转到存放处' },
+    { id: 'S5', start: 9.0, end: 11.5, title: '取出礼物', sub: 'G 蹲下打开存放处 · 双手捧出 GIFT · R 双手合拢期待' },
+    { id: 'S6', start: 11.5, end: 13.8, title: '递出礼物 · 惊喜反应', sub: 'G 双手递出 · 纸屑飘落 · R 接过、抬头惊喜 · 两人相视' },
+    { id: 'S7', start: 13.8, end: 15.0, title: '并肩看树顶星 · 定格收尾', sub: 'R 抱着礼物抬头 · 灯串微亮 · 定格 0.4s · 露出舞台边框' }
+  ];
+  var DUR = 15.0;
+  var stage = document.getElementById('stage');
+  var capTitle = document.getElementById('cap-title');
+  var capTime = document.getElementById('cap-time');
+  var capSub = document.getElementById('cap-sub');
+  var capBar = document.getElementById('cap-bar');
+  var shotList = document.getElementById('shot-list');
+  var btnPlay = document.getElementById('btn-play');
+  var btnPause = document.getElementById('btn-pause');
+  var btnGiver = document.getElementById('btn-giver');
+
+  var params = new URLSearchParams(location.search);
+  var giver = params.get('giver') === 'woman' ? 'woman' : 'man';
+  var timer = null, t0 = 0, cursor = 0, playing = false;
+
+  function labels() {
+    return giver === 'man'
+      ? { Gzh: '男生', Rzh: '女生', zh: '男→女' }
+      : { Gzh: '女生', Rzh: '男生', zh: '女→男' };
+  }
+  function applyGiver() {
+    var L = labels();
+    var slotG = document.getElementById('slot-G');
+    var slotR = document.getElementById('slot-R');
+    var man = '#' + 'puppet-man', woman = '#' + 'puppet-woman';
+    slotG.setAttribute('href', giver === 'man' ? man : woman);
+    slotR.setAttribute('href', giver === 'man' ? woman : man);
+    document.body.dataset.giver = giver;
+    btnGiver.textContent = giver === 'man' ? '当前：男→女（点击切 女→男）' : '当前：女→男（点击切 男→女）';
+    renderList();
+    show(currentBeat(cursor));
+  }
+  function currentBeat(t) {
+    for (var i = 0; i < BEATS.length; i++) { if (t < BEATS[i].end) return BEATS[i]; }
+    return BEATS[BEATS.length - 1];
+  }
+  function renderList() {
+    var L = labels();
+    shotList.innerHTML = BEATS.map(function (b) {
+      return '<li data-shot="' + b.id + '">' + b.id + ' · ' + b.start.toFixed(1) + '–' + b.end.toFixed(1) + 's · ' + b.title + '</li>';
+    }).join('') + '<li style="list-style:none;margin-top:6px;opacity:.7">G = ' + L.Gzh + '（赠礼方） · R = ' + L.Rzh + '（收礼方） · 方向 ' + L.zh + '</li>';
+  }
+  function show(b) {
+    let beat = b; let t = Math.max(0, Math.min(DUR, cursor));
+    stage.setAttribute('data-beat', beat.id.replace('S', ''));
+    capTitle.textContent = beat.id + ' · ' + beat.title;
+    capTime.textContent = beat.start.toFixed(1) + '–' + beat.end.toFixed(1) + 's';
+    capSub.textContent = beat.sub;
+    capBar.style.width = Math.round((t / DUR) * 100) + '%';
+    var items = shotList.querySelectorAll('li[data-shot]');
+    for (var i = 0; i < items.length; i++) items[i].setAttribute('aria-current', items[i].dataset.shot === beat.id ? 'true' : 'false');
+  }
+  function tick(now) {
+    if (!playing) return;
+    cursor = (now - t0) / 1000;
+    if (cursor >= DUR) { cursor = DUR; playing = false; show(currentBeat(DUR - 0.001)); capBar.style.width = '100%'; return; }
+    show(currentBeat(cursor));
+    timer = requestAnimationFrame(tick);
+  }
+  function play(from) {
+    cursor = typeof from === 'number' ? from : 0;
+    playing = true; t0 = performance.now() - cursor * 1000;
+    show(currentBeat(cursor));
+    if (timer) cancelAnimationFrame(timer);
+    timer = requestAnimationFrame(tick);
+  }
+  function pause() { playing = false; if (timer) cancelAnimationFrame(timer); }
+
+  btnPlay.addEventListener('click', function () { play(0); });
+  btnPause.addEventListener('click', function () { pause(); });
+  btnGiver.addEventListener('click', function () {
+    giver = giver === 'man' ? 'woman' : 'man';
+    try { history.replaceState(null, '', '?giver=' + giver); } catch (e) {}
+    applyGiver();
+  });
+
+  var jump = parseFloat(params.get('t'));
+  applyGiver();
+  if (params.get('play') === '0') { cursor = isFinite(jump) ? Math.min(DUR, Math.max(0, jump)) : 0; show(currentBeat(cursor)); }
+  else { play(isFinite(jump) ? Math.min(DUR, Math.max(0, jump)) : 0); }
+})();
+</script>
+</body>
+</html>

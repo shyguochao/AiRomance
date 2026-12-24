@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" width="240" height="240" role="img" aria-labelledby="title desc">
+  <title id="title">AiRomance · 默认通用头像（女生）</title>
+  <desc id="desc">纸艺风格的默认通用头像：未提供照片时作为占位角色，不代表任何真实人物。</desc>
+  <defs>
+    <clipPath id="frame"><rect x="0" y="0" width="240" height="240" rx="28"/></clipPath>
+  </defs>
+  <g clip-path="url(#frame)">
+    <rect width="240" height="240" fill="#EFE6D6"/>
+    <circle cx="120" cy="86" r="86" fill="#F6F0E6"/>
+    <circle cx="120" cy="86" r="86" fill="none" stroke="#E3D6C0" stroke-width="2"/>
+    <path d="M0 190 Q60 168 120 184 T240 178 L240 240 L0 240 Z" fill="#F6F0E6"/>
+    <path d="M0 206 Q70 190 132 202 T240 198 L240 240 L0 240 Z" fill="#E9DEC9"/>
+    <path d="M68 152 C64 104 92 60 120 60 C148 60 176 104 172 152 L172 236 L68 236 Z" fill="#4A3526"/>
+    <rect x="108" y="146" width="24" height="36" rx="10" fill="#E8C3A6"/>
+    <path d="M50 240 C52 198 82 180 120 180 C158 180 188 198 190 240 Z" fill="#2B2521" opacity=".10" transform="translate(0,4)"/>
+    <path d="M50 240 C52 198 82 180 120 180 C158 180 188 198 190 240 Z" fill="#F6F0E6"/>
+    <path d="M50 240 C52 198 82 180 120 180 C158 180 188 198 190 240 Z" fill="none" stroke="#E0D2BC" stroke-width="2"/>
+    <path d="M100 182 L120 208 L140 182 L130 176 L120 186 L110 176 Z" fill="#E9DEC9"/>
+    <path d="M84 180 Q120 200 156 180 L160 198 Q120 218 80 198 Z" fill="#D9A3A0"/>
+    <path d="M150 194 L162 230 L150 234 L140 200 Z" fill="#B5837F"/>
+    <ellipse cx="120" cy="116" rx="42" ry="45" fill="#2B2521" opacity=".10"/>
+    <ellipse cx="120" cy="112" rx="42" ry="45" fill="#F3D9C4"/>
+    <path d="M78 112 C76 82 96 66 120 66 C144 66 164 82 162 112 C152 92 140 84 120 84 C100 84 88 92 78 112 Z" fill="#4A3526"/>
+    <path d="M78 108 C72 132 76 150 84 160 C80 140 82 122 88 106 Z" fill="#4A3526"/>
+    <path d="M162 108 C168 132 164 150 156 160 C160 140 158 122 152 106 Z" fill="#4A3526"/>
+    <circle cx="101" cy="116" r="3.4" fill="#2B2521"/>
+    <circle cx="139" cy="116" r="3.4" fill="#2B2521"/>
+    <path d="M110 132 Q120 140 130 132" fill="none" stroke="#5A3E2B" stroke-width="3" stroke-linecap="round"/>
+    <circle cx="93" cy="128" r="6.5" fill="#D9A3A0" opacity=".6"/>
+    <circle cx="147" cy="128" r="6.5" fill="#D9A3A0" opacity=".6"/>
+    <path d="M196 44 l2.2 6.6 L205 53 l-6.8 2.4 L196 62 l-2.2-6.6 L187 53 l6.8-2.4 z" fill="#E3B25C"/>
+    <path d="M44 54 l1.6 4.8 L50 60.5 l-4.4 1.7 L44 67 l-1.6-4.8 L38 60.5 l4.4-1.7 z" fill="#E3B25C" opacity=".8"/>
+  </g>
+  <rect x="1" y="1" width="238" height="238" rx="27" fill="none" stroke="#DCCFB8" stroke-width="2"/>
+</svg>
