@@ -189,7 +189,7 @@ subtitles, watermark, text, logo, background music, extra people, duplicate char
 - 交付规格与验收：1080×1920 · 24fps · 24.5s（24.0–25.0s 可接受）· H.264 + AAC；7 节点齐全（树 → 共舞 → 走到存放处 → 取出礼物 → 赠予与反应 → 并肩看树顶星 → 庆祝收尾），角色锚点与礼物 7 镜一致，S7「{{RECEIVER_NAME}}」位于「圣诞快乐」正上方（字号更小、同款纸艺字、无白底），字效为清晰版（楷体笔锋 + 红纸字面 #B23A32 + 纸白厚边 #F6F0E6 + 深棕切边 #5A3E2B + 圣诞红剪纸投影，无光晕 / 羽化 / 多层描边叠加），无字幕（S7 仅该名字与「圣诞快乐」纸艺大字）/ 水印 / 平台 logo / 分身 / 多指。
 - 剪辑裁切表：逐镜片段按平台时长档出（S2 共舞 10.0s 一镜到底；只有 4–5s 档的平台需多段拼），按此裁切并顺序 S1→S7：S1 2.5s｜S2 10.0s｜S3 2.5s｜S4 2.5s｜S5 2.3s｜S6 1.2s｜S7 3.5s（合计 24.5s）。
 - 拼接命令（片段先统一转 1080×1920 / 24fps；list.txt 每行 `file 's1.mp4'`…）：`ffmpeg -f concat -safe 0 -i list.txt -i bgm.wav -c:v libx264 -pix_fmt yuv420p -r 24 -c:a aac -shortest -t 24.5 -movflags +faststart out/christmas-couple.mp4`
-- 音频与重抽（分路线 BGM 可选）：**路线 C 本地渲染**成片的 BGM = **Jingle Bells**（公版传统圣诞曲，F 大调 4/4 · ♩=156；felt piano + 暖铃 bells ×5 + 竖琴琶音 ×3；fadeIn 0.45s / fadeOut 1.5s；mean −16.4 dB / max −3.0 dB；AAC 48k stereo 192k）；**路线 A / B（视频模型）**沿用主提示词的声音描述——八音盒 + 铃铛 + 原声吉他（约 90bpm；逐镜已要求「无背景音乐」，成片可统一铺 BGM 或用模型原生音频）——两条路线的 BGM 可各选各的；某镜不合格只重抽该镜（固定同一参考图与同一 seed）。
+- 音频与重抽（分路线 BGM 可选）：**路线 C 本地渲染**成片的 BGM = **Jingle Bells（欢快版）**（公版传统圣诞曲，F 大调 4/4 · ♩=192；八音盒 / 钟琴主旋律 + 钢片琴加倍 + 拨弦贝斯 + 雪橇铃 / 铃鼓；引子 2 小节 0–2.5s + 副歌 16 小节 2.5–22.5s + 22.5s 终止和弦；fadeIn 0.45s / fadeOut 1.5s；mean −18.0 dB / max −1.0 dB；AAC 48k stereo 192k，见 docs/43 第 8 轮）；**路线 A / B（视频模型）**沿用主提示词的声音描述——八音盒 + 铃铛 + 原声吉他（约 90bpm；逐镜已要求「无背景音乐」，成片可统一铺 BGM 或用模型原生音频）——两条路线的 BGM 可各选各的；某镜不合格只重抽该镜（固定同一参考图与同一 seed）。
 
 ## 11. 本次补全与默认项（交付时同步给用户）
 

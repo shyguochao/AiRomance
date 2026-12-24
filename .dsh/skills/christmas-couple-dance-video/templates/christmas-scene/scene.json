@@ -1,7 +1,7 @@
 {
-  "schema": "christmas-couple-dance-video/scene@v11",
+  "schema": "christmas-couple-dance-video/scene@v12",
   "title": "圣诞树下的礼物 · 7 镜 blocking 草图",
-  "note": "blocking + papercraft3d（three.js 立体书场景实现值）；v7 = 第 5 轮 S7 庆祝（24.5s/7 镜）；v8 = 第 6 轮：标题改纸艺同风格 + ?name= 接收礼物者名字（S7 主标题上方）；v9 = R7-03：名字加哑光纸白底衬 + 长名 auto_shrink 放宽（12 字抽检）；v10 = 第 7 轮字效重做（去掉名字白底；红纸字面 + 纸白厚边 + 深棕厚切边；画布加大 2304×768 / 1536×360）；v11 = 第 8 轮：两支 mp4 加圣诞 BGM（Jingle Bells / paper-music.js 离线渲染）",
+  "note": "blocking + papercraft3d（three.js 立体书场景实现值）；v7 = 第 5 轮 S7 庆祝（24.5s/7 镜）；v8 = 第 6 轮：标题改纸艺同风格 + ?name= 接收礼物者名字（S7 主标题上方）；v9 = R7-03：名字加哑光纸白底衬 + 长名 auto_shrink 放宽（12 字抽检）；v10 = 第 7 轮字效重做（去掉名字白底；红纸字面 + 纸白厚边 + 深棕厚切边；画布加大 2304×768 / 1536×360）；v11 = 第 8 轮：两支 mp4 加圣诞 BGM（Jingle Bells / paper-music.js 离线渲染）；v12 = 第 9 轮：BGM 换欢快版（♩=192，八音盒/钟琴 + 钢片琴 + 拨弦贝斯 + 雪橇铃/铃鼓，bgm-synth.js）",
   "spec": {
     "aspect": "9:16",
     "viewBox": [
@@ -160,8 +160,8 @@
     "note": "G/R 纸偶互换（G=女生，R=男生）；时间码与镜头不变"
   },
   "next_steps": [
-    "已完成（第 1–8 轮）：24.5s / 588 帧 / 7 镜；共舞 10.0s 一镜到底（8 段大动作 + 3 次 360° 旋转）；S7 庆祝（礼盒飞中心 + 纸艺「圣诞快乐」+ ?name= 名字）；圣诞 BGM（Jingle Bells，mean −16.4 dB）；全片 588 帧逐帧穿模审计 0 issue",
-    "未做：paper foley 纸声层（capture.py --audio / H.setMusicRenderer 未接，BGM 为离线 WAV 后封装）、12fps 定格 boil、LOC 掀盖机构、用户照片/描述参数化",
+    "已完成（第 1–9 轮）：24.5s / 588 帧 / 7 镜；共舞 10.0s 一镜到底（8 段大动作 + 3 次 360° 旋转）；S7 庆祝（礼盒飞中心 + 纸艺「圣诞快乐」+ ?name= 名字）；欢快版圣诞 BGM（Jingle Bells ♩=192，八音盒/钟琴 + 雪橇铃/铃鼓，mean −18.0 dB）；全片 588 帧逐帧穿模审计 0 issue",
+    "未做：paper foley 纸声层、12fps 定格 boil、LOC 掀盖机构、用户照片/描述参数化",
     "由文档/SKILL 负责人同步：brief.json / prompt.md / references 文档（24.5s / 7 镜 / S7 名字 / BGM）"
   ],
   "papercraft3d": {
@@ -918,15 +918,15 @@
           "sample_rate": 48000,
           "channels": 2,
           "layout": "stereo",
-          "bit_rate_kbps": 192,
+          "bit_rate_kbps": 202.8,
           "nb_frames": 1150,
           "duration_sec": 24.5,
-          "content": "Jingle Bells BGM (paper-music.js renderScoreOffline) — mean -16.4 dB / max -3.0 dB"
+          "content": "Jingle Bells upbeat BGM (bgm-synth.js, bpm 192, music box/glockenspiel + celesta + pizz bass + sleigh bells + tambourine) — mean -18.0 dB / max -1.0 dB"
         },
         "faststart": true,
         "size_bytes": {
-          "christmas-couple-reel.mp4": 63539251,
-          "christmas-couple-reel-giver-woman.mp4": 63331677
+          "christmas-couple-reel.mp4": 63571029,
+          "christmas-couple-reel-giver-woman.mp4": 63363455
         }
       },
       "measured": {
@@ -1050,62 +1050,74 @@
       "4 重渲两支 24.5s mp4（588 帧 + AAC 静音轨）+ 更新 小雅 / 12 字长名 示例帧；589 采样逐帧审计 0 issue；时间线/镜数不变"
     ],
     "bgm": {
-      "tune": "Jingle Bells (James Lord Pierpont, 1857 — public domain) — chorus, 16 bars",
+      "tune": "Jingle Bells (James Lord Pierpont, 1857 — public domain) — intro 2 bars + chorus 16 bars + final chord",
       "key": "F major",
       "time_signature": "4/4",
-      "bpm": 156,
-      "startOffset": 0.25,
-      "barSec": 1.5385,
+      "bpm": 192,
+      "beatSec": 0.3125,
+      "barSec": 1.25,
+      "sections": {
+        "intro": [
+          0.0,
+          2.5
+        ],
+        "chorus": [
+          2.5,
+          22.5
+        ],
+        "finalChord": 22.5
+      },
       "chords": "F F F F | Bb F C7 C7 | F F F F | Bb F C7 F",
       "melody_midi_by_bar": [
-        "69,69,69",
-        "69,69,69",
-        "69,72,77,79",
-        "69",
-        "70,70,70,70",
-        "70,69,69,69",
-        "69,67,67,69",
-        "67,72",
-        "69,69,69",
-        "69,69,69",
-        "69,72,77,79",
-        "69",
-        "70,70,70,70",
-        "70,69,69,69",
-        "72,72,70,67",
-        "65"
+        "81,81,81",
+        "81,81,81",
+        "81,84,89,91",
+        "81(2)",
+        "82,82,82,82",
+        "82,81,81,81",
+        "81,79,79,81",
+        "79(1.6),84",
+        "81,81,81",
+        "81,81,81",
+        "81,84,89,91",
+        "81(2)",
+        "82,82,82,82",
+        "82,81,81,81",
+        "84,84,82,79",
+        "77(2)"
       ],
       "instruments": {
-        "felt_piano": "scheduleFeltNote (chord 3–4 notes + bass root/fifth + melody)",
-        "bells": [
-          "0.15s midi 84",
-          "2.5s midi 77",
-          "12.5s midi 79",
-          "21.0s midi 84",
-          "23.3s midi 77"
-        ],
-        "harp_flourishes": [
-          "2.5s [65,69,72,77]",
-          "12.5s [69,72,77,81]",
-          "21.0s [77,81,84,89]"
-        ]
+        "lead": "music box / glockenspiel (inharmonic additive [1,2.76,5.40,8.93]) at +12 octave, vel 0.36",
+        "double": "celesta ([1,2,3,4.2]) at -12 octave, vel 0.20",
+        "bass": "pizzicato bass (triangle + octave sine, lowpass 1100): beat 0 root / beat 2 fifth",
+        "chords": "short celesta stabs on beats 1 & 3 (dur 0.26s) + soft pad on beat 0",
+        "sleigh_bells": "8th-note grid from 2.5 to 22.5 (bandpass 5.2k noise burst + 96–98 partials; accents 0.5/0.36, off-beat 0.2) + intro light jingles",
+        "tambourine": "beats 1 & 3 each bar (bandpass 6.2k Q1.4)"
       },
-      "render": {
-        "lib": "lib/paper-music.js (copied from papercraft assets)",
-        "api": "renderScoreOffline(score, 24.5, { sampleRate: 48000 })",
-        "gain": 0.82,
-        "dry": 0.85,
-        "wet": 0.3,
-        "reverbDuration": 2.2,
-        "seed": 7,
+      "synth": {
+        "file": "bgm-synth.js",
+        "api": "renderChristmasBgm(24.5, 48000) → AudioBuffer; encodeWavBase64(buf) → { b64, peak }",
+        "reverb": {
+          "ir": "makeHallIR(duration 1.8, seed 23, lpHz 5000) from lib/paper-music.js",
+          "dry": 0.85,
+          "wet": 0.28
+        },
+        "limiter": {
+          "pre": 0.85,
+          "knee": 0.75,
+          "shape": "tanh soft knee"
+        },
+        "master": 0.82,
         "fadeIn": 0.45,
         "fadeOut": 1.5
       },
       "master": "christmas-bgm.wav (48 kHz stereo 16-bit PCM, 24.5s, 4,704,044 B)",
       "levels": {
-        "mean_volume_dbfs": -16.4,
-        "max_volume_dbfs": -3.0,
-        "peak": 0.7054,
+        "wav_mean_volume_dbfs": -18.0,
+        "wav_max_volume_dbfs": -1.7,
+        "wav_peak": 0.8192,
+        "mp4_decoded_mean_dbfs": -18.0,
+        "mp4_decoded_max_dbfs": -1.0,
         "clipping": false
       },
       "mux": "ffmpeg -i in.mp4 -i christmas-bgm.wav -map 0:v:0 -map 1:a:0 -c:v copy -c:a aac -b:a 192k -ar 48000 -ac 2 -t 24.5 -shortest -movflags +faststart",
@@ -1113,17 +1125,25 @@
         "codec": "aac",
         "sample_rate": 48000,
         "channels": 2,
-        "bit_rate_kbps": 192,
+        "bit_rate_kbps": 202.8,
         "nb_frames": 1150,
         "duration_sec": 24.5
       },
-      "video_stream": "unchanged (-c:v copy): h264 1080x1920 24/1 588 frames 24.5s"
+      "video_stream": "unchanged (-c:v copy): h264 1080x1920 24/1 588 frames 24.5s",
+      "history": "v11（第 8 轮）曾用 paper-music.js renderScoreOffline 的 felt piano 版（♩=156，mean −16.4 / max −3.0 dB）；第 9 轮按用户「更欢快」改为当前版本"
     },
     "round8_changes": [
       "1 两支 mp4 加圣诞 BGM：Jingle Bells（公版）副歌 16 小节，F 大调，♩=156，24.5s，淡入 0.45s / 淡出 1.5s",
       "2 用 papercraft lib/paper-music.js（拷入 lib/）renderScoreOffline 离线渲染：felt piano 和弦+贝斯+旋律、5 处暖铃、3 处竖琴琶音、木质混响；gain 0.82",
       "3 母版 christmas-bgm.wav（48k stereo 16-bit, 24.5s）；ffmpeg -c:v copy -c:a aac -b:a 192k 封装进两支 mp4（视频流未重编码）",
       "4 实测 volumedetect：mean −16.4 dB / max −3.0 dB（不削波）；AAC 48kHz stereo 1150 帧 24.5s；仍 588 帧 / 7 镜 / 0 穿模（scene.js 未改）"
+    ],
+    "round9_changes": [
+      "1 BGM 更欢快：♩=156 → 192（beat 0.3125s / bar 1.25s）；引子 0–2.5s（2 小节）+ 副歌 2.5–22.5s（16 小节，正好对上 S2 共舞）+ 22.5s 终止和弦",
+      "2 音色更明亮：主旋律改八音盒/钟琴（inharmonic 加法分音，+12 高八度）+ 钢片琴 −12 八度加倍；去掉 felt piano 和弦 → 改拨弦贝斯 + 钢片琴短和弦跳奏（beats 1&3）",
+      "3 加雪橇铃（8 分音符网格，带通 5.2k 噪声爆 + 高分音）+ 铃鼓（beats 1&3）；短音 0.55s 断奏跳跃感",
+      "4 新写自包含合成脚本 bgm-synth.js（Web Audio 离线渲染 + makeHallIR 混响 + 软限幅 + 淡入 0.45s / 淡出 1.5s）；重出 christmas-bgm.wav",
+      "5 重封装两支 mp4（ffmpeg -c:v copy -c:a aac 192k，视频流未动 588 帧/24.5s）；volumedetect mean −18.0 dB / max −1.0 dB（不削波）"
     ]
   },
   "round1_changes": [
@@ -1178,5 +1198,12 @@
     "2 用 papercraft lib/paper-music.js（拷入 lib/）renderScoreOffline 离线渲染：felt piano 和弦+贝斯+旋律、5 处暖铃、3 处竖琴琶音、木质混响；gain 0.82",
     "3 母版 christmas-bgm.wav（48k stereo 16-bit, 24.5s）；ffmpeg -c:v copy -c:a aac -b:a 192k 封装进两支 mp4（视频流未重编码）",
     "4 实测 volumedetect：mean −16.4 dB / max −3.0 dB（不削波）；AAC 48kHz stereo 1150 帧 24.5s；仍 588 帧 / 7 镜 / 0 穿模（scene.js 未改）"
+  ],
+  "round9_changes": [
+    "1 BGM 更欢快：♩=156 → 192（beat 0.3125s / bar 1.25s）；引子 0–2.5s（2 小节）+ 副歌 2.5–22.5s（16 小节，正好对上 S2 共舞）+ 22.5s 终止和弦",
+    "2 音色更明亮：主旋律改八音盒/钟琴（inharmonic 加法分音，+12 高八度）+ 钢片琴 −12 八度加倍；去掉 felt piano 和弦 → 改拨弦贝斯 + 钢片琴短和弦跳奏（beats 1&3）",
+    "3 加雪橇铃（8 分音符网格，带通 5.2k 噪声爆 + 高分音）+ 铃鼓（beats 1&3）；短音 0.55s 断奏跳跃感",
+    "4 新写自包含合成脚本 bgm-synth.js（Web Audio 离线渲染 + makeHallIR 混响 + 软限幅 + 淡入 0.45s / 淡出 1.5s）；重出 christmas-bgm.wav",
+    "5 重封装两支 mp4（ffmpeg -c:v copy -c:a aac 192k，视频流未动 588 帧/24.5s）；volumedetect mean −18.0 dB / max −1.0 dB（不削波）"
   ]
 }
