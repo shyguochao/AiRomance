@@ -1,7 +1,7 @@
 {
-  "schema": "christmas-couple-dance-video/scene@v10",
+  "schema": "christmas-couple-dance-video/scene@v11",
   "title": "圣诞树下的礼物 · 7 镜 blocking 草图",
-  "note": "blocking + papercraft3d（three.js 立体书场景实现值）；v7 = 第 5 轮 S7 庆祝（24.5s/7 镜）；v8 = 第 6 轮：标题改纸艺同风格 + ?name= 接收礼物者名字（S7 主标题上方）；v9 = R7-03：名字加哑光纸白底衬 + 长名 auto_shrink 放宽（12 字抽检）；v10 = 第 7 轮字效重做（去掉名字白底；红纸字面 + 纸白厚边 + 深棕厚切边；画布加大 2304×768 / 1536×360）",
+  "note": "blocking + papercraft3d（three.js 立体书场景实现值）；v7 = 第 5 轮 S7 庆祝（24.5s/7 镜）；v8 = 第 6 轮：标题改纸艺同风格 + ?name= 接收礼物者名字（S7 主标题上方）；v9 = R7-03：名字加哑光纸白底衬 + 长名 auto_shrink 放宽（12 字抽检）；v10 = 第 7 轮字效重做（去掉名字白底；红纸字面 + 纸白厚边 + 深棕厚切边；画布加大 2304×768 / 1536×360）；v11 = 第 8 轮：两支 mp4 加圣诞 BGM（Jingle Bells / paper-music.js 离线渲染）",
   "spec": {
     "aspect": "9:16",
     "viewBox": [
@@ -160,10 +160,9 @@
     "note": "G/R 纸偶互换（G=女生，R=男生）；时间码与镜头不变"
   },
   "next_steps": [
-    "已完成（第 1–6 轮）：24.5s / 588 帧 / 7 镜；共舞 10.0s 一镜到底（8 段大动作 + 3 次 360° 旋转）；S7 庆祝（礼盒飞中心 + 纸艺「圣诞快乐」+ 上方 ?name= 名字）；雪放大；树饰 74 件；树下收纳箱 + 礼物堆 16 件；全片 588 帧逐帧穿模审计 0 issue",
-    "SKILL 文档层（brief.json / prompt.md / --receiver-name）由文档/SKILL 负责人在 templates/christmas-couple-dance-video/** 之外的 skill 文件里同步（scene 模板只提供 ?name=）",
-    "未做：配乐与纸声（H.recordFlap / H.setMusicRenderer 未接，音轨为静音 AAC）、12fps 定格 boil、LOC 掀盖机构、用户照片/描述参数化",
-    "由文档负责人同步：references/storyboard.md、video-prompt-template.md、qa-checklist.md（24.5s / 7 镜 / S7 庆祝 + 名字）"
+    "已完成（第 1–8 轮）：24.5s / 588 帧 / 7 镜；共舞 10.0s 一镜到底（8 段大动作 + 3 次 360° 旋转）；S7 庆祝（礼盒飞中心 + 纸艺「圣诞快乐」+ ?name= 名字）；圣诞 BGM（Jingle Bells，mean −16.4 dB）；全片 588 帧逐帧穿模审计 0 issue",
+    "未做：paper foley 纸声层（capture.py --audio / H.setMusicRenderer 未接，BGM 为离线 WAV 后封装）、12fps 定格 boil、LOC 掀盖机构、用户照片/描述参数化",
+    "由文档/SKILL 负责人同步：brief.json / prompt.md / references 文档（24.5s / 7 镜 / S7 名字 / BGM）"
   ],
   "papercraft3d": {
     "entry": "index.html",
@@ -919,14 +918,15 @@
           "sample_rate": 48000,
           "channels": 2,
           "layout": "stereo",
+          "bit_rate_kbps": 192,
           "nb_frames": 1150,
           "duration_sec": 24.5,
-          "content": "silence (anullsrc)"
+          "content": "Jingle Bells BGM (paper-music.js renderScoreOffline) — mean -16.4 dB / max -3.0 dB"
         },
         "faststart": true,
         "size_bytes": {
-          "christmas-couple-reel.mp4": 62956306,
-          "christmas-couple-reel-giver-woman.mp4": 62748732
+          "christmas-couple-reel.mp4": 63539251,
+          "christmas-couple-reel-giver-woman.mp4": 63331677
         }
       },
       "measured": {
@@ -1048,6 +1048,82 @@
       "2 轮廓优先字效：干净实心红纸字面 #B23A32 + 纸白厚边 #F6F0E6 (30k) + 深棕厚切边 #5A3E2B (44k) + 受光浅高光 + 顶部雪帽；删除多层细描边/背景光晕/灯泡 glow/金色细线；纸纹 α≤0.08 仅在字面内",
       "3 画布与字号加大：标题 2304×768 / 字号 470（~2.4× 超采样）；名字 1536×360 / 字号 255（12 字缩到 111）；名字层宽 0.68·frameW",
       "4 重渲两支 24.5s mp4（588 帧 + AAC 静音轨）+ 更新 小雅 / 12 字长名 示例帧；589 采样逐帧审计 0 issue；时间线/镜数不变"
+    ],
+    "bgm": {
+      "tune": "Jingle Bells (James Lord Pierpont, 1857 — public domain) — chorus, 16 bars",
+      "key": "F major",
+      "time_signature": "4/4",
+      "bpm": 156,
+      "startOffset": 0.25,
+      "barSec": 1.5385,
+      "chords": "F F F F | Bb F C7 C7 | F F F F | Bb F C7 F",
+      "melody_midi_by_bar": [
+        "69,69,69",
+        "69,69,69",
+        "69,72,77,79",
+        "69",
+        "70,70,70,70",
+        "70,69,69,69",
+        "69,67,67,69",
+        "67,72",
+        "69,69,69",
+        "69,69,69",
+        "69,72,77,79",
+        "69",
+        "70,70,70,70",
+        "70,69,69,69",
+        "72,72,70,67",
+        "65"
+      ],
+      "instruments": {
+        "felt_piano": "scheduleFeltNote (chord 3–4 notes + bass root/fifth + melody)",
+        "bells": [
+          "0.15s midi 84",
+          "2.5s midi 77",
+          "12.5s midi 79",
+          "21.0s midi 84",
+          "23.3s midi 77"
+        ],
+        "harp_flourishes": [
+          "2.5s [65,69,72,77]",
+          "12.5s [69,72,77,81]",
+          "21.0s [77,81,84,89]"
+        ]
+      },
+      "render": {
+        "lib": "lib/paper-music.js (copied from papercraft assets)",
+        "api": "renderScoreOffline(score, 24.5, { sampleRate: 48000 })",
+        "gain": 0.82,
+        "dry": 0.85,
+        "wet": 0.3,
+        "reverbDuration": 2.2,
+        "seed": 7,
+        "fadeIn": 0.45,
+        "fadeOut": 1.5
+      },
+      "master": "christmas-bgm.wav (48 kHz stereo 16-bit PCM, 24.5s, 4,704,044 B)",
+      "levels": {
+        "mean_volume_dbfs": -16.4,
+        "max_volume_dbfs": -3.0,
+        "peak": 0.7054,
+        "clipping": false
+      },
+      "mux": "ffmpeg -i in.mp4 -i christmas-bgm.wav -map 0:v:0 -map 1:a:0 -c:v copy -c:a aac -b:a 192k -ar 48000 -ac 2 -t 24.5 -shortest -movflags +faststart",
+      "audio_stream": {
+        "codec": "aac",
+        "sample_rate": 48000,
+        "channels": 2,
+        "bit_rate_kbps": 192,
+        "nb_frames": 1150,
+        "duration_sec": 24.5
+      },
+      "video_stream": "unchanged (-c:v copy): h264 1080x1920 24/1 588 frames 24.5s"
+    },
+    "round8_changes": [
+      "1 两支 mp4 加圣诞 BGM：Jingle Bells（公版）副歌 16 小节，F 大调，♩=156，24.5s，淡入 0.45s / 淡出 1.5s",
+      "2 用 papercraft lib/paper-music.js（拷入 lib/）renderScoreOffline 离线渲染：felt piano 和弦+贝斯+旋律、5 处暖铃、3 处竖琴琶音、木质混响；gain 0.82",
+      "3 母版 christmas-bgm.wav（48k stereo 16-bit, 24.5s）；ffmpeg -c:v copy -c:a aac -b:a 192k 封装进两支 mp4（视频流未重编码）",
+      "4 实测 volumedetect：mean −16.4 dB / max −3.0 dB（不削波）；AAC 48kHz stereo 1150 帧 24.5s；仍 588 帧 / 7 镜 / 0 穿模（scene.js 未改）"
     ]
   },
   "round1_changes": [
@@ -1096,5 +1172,11 @@
     "2 轮廓优先字效：干净实心红纸字面 #B23A32 + 纸白厚边 #F6F0E6 (30k) + 深棕厚切边 #5A3E2B (44k) + 受光浅高光 + 顶部雪帽；删除多层细描边/背景光晕/灯泡 glow/金色细线；纸纹 α≤0.08 仅在字面内",
     "3 画布与字号加大：标题 2304×768 / 字号 470（~2.4× 超采样）；名字 1536×360 / 字号 255（12 字缩到 111）；名字层宽 0.68·frameW",
     "4 重渲两支 24.5s mp4（588 帧 + AAC 静音轨）+ 更新 小雅 / 12 字长名 示例帧；589 采样逐帧审计 0 issue；时间线/镜数不变"
+  ],
+  "round8_changes": [
+    "1 两支 mp4 加圣诞 BGM：Jingle Bells（公版）副歌 16 小节，F 大调，♩=156，24.5s，淡入 0.45s / 淡出 1.5s",
+    "2 用 papercraft lib/paper-music.js（拷入 lib/）renderScoreOffline 离线渲染：felt piano 和弦+贝斯+旋律、5 处暖铃、3 处竖琴琶音、木质混响；gain 0.82",
+    "3 母版 christmas-bgm.wav（48k stereo 16-bit, 24.5s）；ffmpeg -c:v copy -c:a aac -b:a 192k 封装进两支 mp4（视频流未重编码）",
+    "4 实测 volumedetect：mean −16.4 dB / max −3.0 dB（不削波）；AAC 48kHz stereo 1150 帧 24.5s；仍 588 帧 / 7 镜 / 0 穿模（scene.js 未改）"
   ]
 }

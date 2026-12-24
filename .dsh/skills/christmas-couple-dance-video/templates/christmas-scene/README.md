@@ -13,6 +13,7 @@
 > **第 6 轮用户反馈（docs/36 · 第 5 轮需求）已落地**：① 「圣诞快乐」改成**与布景同款纸艺**——楷体/宋体笔锋（Kaiti SC → Songti SC）、场景纸色（圣诞红 #B23A32 / 暗红 #7E2622 / 暖金 #E3B25C / 纸白 #F6F0E6 / 深棕 #5A3E2B）、剪纸层叠（深棕纸影 → 暗红剪影 → 暖金边 → 红字）+ 细暗切边 + 受光侧浅高光 + 纸纹颗粒 + 顶部雪帽，哑光纸光（去掉亮面渐变与强光晕），灯串/星/雪花/冬青统一为纸艺；② 新增 URL 参数 **`?name=`**（1–12 字，默认「亲爱的」）→ 显示在「圣诞快乐」正上方居中（同款纸艺、字号更小）。按默认名重渲两支 mp4 + 抽一张示例名 `小雅` 的 S7 帧（`christmas-couple-reel_s7-name-example.png`）。
 > **R7-03 修复（第 24 轮）**：名字加**哑光纸白底衬**（圆角纸牌：纸白 #FBF6EC→#E8DEC9 上浅下深 + 纸纹颗粒 + 受光高光 + 深棕切边 #5A3E2B + 内侧暖金细线 + 两端小金星；板外留白雪点缀）→ 深色树影/灯串上也醒目；长名 auto_shrink 放宽（预算 780→890px、下限 56→62px，实测 12 字「一二三四五六七八九十甲乙」= 74px）；名字层宽 0.60→0.64·frameW。抽检帧 `christmas-couple-reel_s7-name-long12.png`。重渲两支 mp4（默认「亲爱的」）。
 > **第 7 轮（docs/38 · 第 6 轮反馈）字效重做**：① **去掉名字的纸白底衬** → 名字与「圣诞快乐」完全同款 `paperText`（仅字号更小）；② 轮廓优先：**干净实心红纸字面 #B23A32** + **纸白厚边 #F6F0E6**（30k）+ **深棕厚切边 #5A3E2B**（44k）+ 受光侧浅高光 + 顶部雪帽，**去掉多层细描边 / 光晕 / 羽化**（背景光晕、灯泡 glow、金色细线全删；纸纹降到 α≤0.08 且只在字面内）；③ **画布加大**：标题 **2304×768 / 字号 470**（约 2.4× 超采样），名字 **1536×360 / 字号 255**（12 字缩到 ~111 → 0.68·frameW 下每字 ~50px）；名字层宽 0.64→0.68·frameW。重渲两支 mp4（默认「亲爱的」）+ 更新示例帧（小雅 / 12 字长名）。
+> **第 8 轮（docs/41 · 第 7 轮反馈）加圣诞 BGM**：两支 mp4 的音轨从静音 AAC 换成 **Jingle Bells（公版传统曲）八音盒/钢片琴感编曲**——用 papercraft `lib/paper-music.js`（已拷入 `lib/`）的 `renderScoreOffline()` 离线渲染（felt piano + 暖铃 bells + 竖琴 flourish + 木质混响），**F 大调 · ♩=156 · 16 小节（4/4）· 24.5s**，主旋律 16 小节 + 每小节和弦/贝斯 + 5 处 arrival bells + 3 处竖琴琶音（2.5s 共舞起 / 12.5s 出发 / 21.0s 庆祝起）；淡入 0.45s、淡出 1.5s（23.0→24.5 随定格收）；增益 0.82；实测 **mean −16.4 dB / max −3.0 dB**（不削波）。成片音频 AAC 48 kHz stereo 192 kbps，视频流 `-c:v copy` 未重编码（仍 588 帧 / 24.5s / 0 穿模）。
 
 ## 文件
 
@@ -27,12 +28,14 @@
 | `lib/THREE-LICENSE.txt` | three.js 的 MIT 许可说明 |
 | `blocking.html` | 原来的 7 镜 SVG/CSS blocking 草图（保留作构图沟通稿；**不是**成片；时间码仍是 15.0s 版） |
 | `scene.json` | 机器可读规格：blocking + `papercraft3d`（3D 实现的时间码 / 机位 / 角色 / 道具 / 渲染 / QA 帧） |
-| `christmas-couple-reel.mp4` | `capture.py` 渲出的成片（默认 G=男生 → R=女生）：24.50s / 588 帧 / 1080×1920 / 24fps / h264 + AAC 48k stereo（静音） |
+| `christmas-couple-reel.mp4` | `capture.py` 渲出的成片（默认 G=男生 → R=女生）：24.50s / 588 帧 / 1080×1920 / 24fps / h264 + AAC 48k stereo 192k（**圣诞 BGM**） |
 | `christmas-couple-reel-giver-woman.mp4` | `?giver=woman` 版成片（G=女生 → R=男生），规格同上 |
 | `*_verify/` | `capture.py --verify-frames` 从 mp4 抽出的校验帧（4 / 3 张） |
 | `christmas-couple-reel_qa/` `christmas-couple-reel-giver-woman_qa/` | QA（MP4-03）抽帧（24.5s 新时间码，含 S7）：1.25(S1) / 6.50(S2) / 13.75(S3) / 16.30(S4) / 18.65(S5) / 20.40(S6) / **21.80(S7 礼盒飞行)** / **23.60(S7 圣诞快乐 + 名字 亲爱的)** + 首帧 0.00s + 末帧 24.45s，各 10 张（`q00…q09_*.png`） |
 | `christmas-couple-reel_s7-name-example.png` | 示例名 **`?name=小雅`** 的 S7 帧（1080×1920，证明名字可配置） |
 | `christmas-couple-reel_s7-name-long12.png` | **12 字长名** `?name=一二三四五六七八九十甲乙` 的 S7 帧（第 7 轮同款字效：看清、不压标题、不出画） |
+| `christmas-bgm.wav` | BGM 母版（48 kHz stereo 16-bit PCM，24.5s，4.7 MB）——由 `lib/paper-music.js` 的 `renderScoreOffline()` 渲染，可直接 ffmpeg 重封装 |
+| `lib/paper-music.js` | papercraft 的音乐合成库（felt piano / 暖铃 / 竖琴 / 混响 / `renderScoreOffline`），本轮新增拷贝 |
 
 ## 怎么看（里程碑 1+2）
 
@@ -66,7 +69,7 @@ D=.dsh/skills/christmas-couple-dance-video/templates/christmas-scene
 
 本机实测（macOS，Chrome headless + WebCodecs H.264）：页面 build ≈ 17.5 s（173 次印刷，3.4 Mpx；纸偶双面印刷 198→173），
 588 帧渲染 ≈ 34 s（17 fps，女→男 36 s），`capture.py` 出片 59.7 MB（无声），再补静音 AAC 轨（最终 62,587,307 B / 62,380,596 B）。
-**音轨**：成片带 `AAC 48 kHz stereo` 轨（24.50s，1150 帧），内容是**静音**（`anullsrc`）——`capture.py --audio` 的纸声 / 配乐本场景未接
+**音轨**：成片带 `AAC 48 kHz stereo` 轨（24.50s，1150 帧，192 kbps）= **圣诞 BGM**（Jingle Bells 八音盒/钢片琴感，见「第 8 轮」段；mean −16.4 dB / max −3.0 dB）。`capture.py --audio` 的纸声（paper foley）/ 内置 music renderer 仍未接——BGM 是离线渲染成 `christmas-bgm.wav` 后用 `ffmpeg -c:v copy -c:a aac` 封装进两支 mp4 的
 （没有 `H.recordFlap` 调用，也没有 `H.setMusicRenderer`）。
 
 ### 给成片补静音 AAC 轨（视频流不重编码）
@@ -286,6 +289,20 @@ done   # 输出到 christmas-couple-reel_qa/（女→男片同样步骤到 *_giv
 - 画面：独立一层 `nameMesh`，与主标题**完全同款 `paperText`**（红纸字面 + 纸白厚边 + 深棕厚切边 + 浅高光 + 雪帽），**无底衬**（第 7 轮去掉 R7-03 的纸白纸牌）；画布 1536×360、字号 255px（宽 >1335px 自动缩，下限 93px → 12 字约 111px），名字两侧小金星 + 两侧小雪花；
 - 位置：「圣诞快乐」中心在画面中线以上 **0.225·frameH**（占帧宽 0.90），名字中心在 **0.385·frameH**（占帧宽 0.60）→ 正好压在主标题正上方居中，之间留白 ~0.03 画面高；与主标题同一套轻摇（`rotateZ(0.028·sin)`）与哑光呼吸（`color 0.95±0.05`），22.15–22.55 淡入（主标题 22.0–22.4）。
 - 示例：`christmas-couple-reel_s7-name-example.png`（`?name=小雅` 的 S7 帧）；默认名的 S7 帧见 `christmas-couple-reel_qa/q08_23.60s.png`。
+
+## 第 8 轮（docs/41）圣诞 BGM
+
+| 项 | 值 |
+| --- | --- |
+| 曲目 | **Jingle Bells**（James Lord Pierpont, 1857；公版传统圣诞曲）副歌 16 小节 |
+| 调 / 速度 | **F 大调**，4/4，**♩=156**（beat 0.3846s，bar 1.5385s），startOffset 0.25s → 第 16 小节落在 ~23.3s，尾音进淡出 |
+| 编曲 | felt piano（`scheduleFeltNote`：每小节 3–4 音和弦 + 贝斯 root/fifth + 主旋律）、暖铃 `bells` ×5（0.15 / 2.5 / 12.5 / 21.0 / 23.3s）、竖琴 `flourishes` ×3（2.5s 共舞起 / 12.5s 出发 / 21.0s 庆祝起） |
+| 和声 | F F F F ｜ B♭ F C7 C7 ｜ F F F F ｜ B♭ F C7 F（16 小节） |
+| 渲染参数 | `renderScoreOffline(score, 24.5, { sampleRate: 48000 })`，gain **0.82**、dry 0.85、wet 0.30、reverbDuration 2.2、seed 7 |
+| 淡入淡出 | fadeIn **0.45s**；fadeOut **1.5s**（23.0 → 24.5s，随 24.1–24.5 定格收尾）；首 0.2s 峰值 0.02、末 0.2s 峰值 0.05 |
+| 电平 | 母版 **mean −16.4 dB / max −3.0 dB**（无削波，峰 0.705）；编码后 `volumedetect` 两支一致 mean −16.4 / max −3.0 |
+| 来源 / 生成 | `lib/paper-music.js`（papercraft 自带，已拷入 `lib/`）；在 headless Chrome 里 `import { renderScoreOffline } from '/lib/paper-music.js'` 离线渲染 → 16-bit PCM WAV → `christmas-bgm.wav`（48 kHz stereo, 24.5s） |
+| 封装 | `ffmpeg -i in.mp4 -i christmas-bgm.wav -map 0:v:0 -map 1:a:0 -c:v copy -c:a aac -b:a 192k -ar 48000 -ac 2 -t 24.5 -shortest -movflags +faststart` → 视频流未重编码（仍 588 帧 / 24.5s，穿模审计结论不变） |
 
 ## 场景里有什么（与 storyboard 的对应）
 

@@ -83,7 +83,7 @@ ID：SKILL-001　标题：一句话说清现象
 
 前置：成片为 `<out>/christmas-couple.mp4`（或交付说明里给出的 mp4 路径），与同目录 `brief.json`、`prompt.md` 配套；本节与 S1–S8、C1–C6 并列，作为「成片交付」验收口径。判定 = ffprobe 规格 + 抽帧看片 + prompt.md 静态检索。
 
-> 时间线基准（24.5s 版，第 5 轮升级后，7 镜）：**S1 0.0–2.5｜S2 2.5–12.5（10.0s，共舞一镜到底）｜S3 12.5–15.0｜S4 15.0–17.5｜S5 17.5–19.8｜S6 19.8–21.0｜S7 21.0–24.5（3.5s 庆祝收尾：礼盒飞至画面正中放大 2.4× 悬停 + 上方「圣诞快乐」纸艺大字）**（总 24.5s）；24fps → 588 帧；音轨为 BGM 或静音轨（aac）均可。
+> 时间线基准（24.5s 版，第 5 轮升级后，7 镜）：**S1 0.0–2.5｜S2 2.5–12.5（10.0s，共舞一镜到底）｜S3 12.5–15.0｜S4 15.0–17.5｜S5 17.5–19.8｜S6 19.8–21.0｜S7 21.0–24.5（3.5s 庆祝收尾：礼盒飞至画面正中放大 2.4× 悬停 + 上方「圣诞快乐」纸艺大字）**（总 24.5s）；24fps → 588 帧；音轨为圣诞 BGM（aac；非静音、不削波、与画面等长 24.5s）。
 
 | 编号 | 验收项 | 判定方法（可检查） |
 | --- | --- | --- |
@@ -91,8 +91,8 @@ ID：SKILL-001　标题：一句话说清现象
 | F2 | 时长 24.5s ±0.5s | `format.duration` ∈ [24.0, 25.0] 秒 |
 | F3 | 画幅 1080×1920（9:16 竖屏） | 视频流 `width=1080`、`height=1920`；画面无拉伸、无黑边填边 |
 | F4 | 帧率 24fps | 视频流 `r_frame_rate=24/1`、`avg_frame_rate≈24`；`nb_frames` ≈ 时长 × 24（24.0s→576，25.0s→600；24.5s→588） |
-| F5 | H.264 + AAC | 视频 `codec_name=h264`（`pix_fmt=yuv420p`），音频 `codec_name=aac` 且音轨存在（BGM 或静音轨） |
-| F6 | 无字幕 / 水印 / 平台 logo | 抽帧（1.25 / 4.7 / 7.5 / 13.75 / 16.25 / 18.65 / 20.4 / 21.8 / 23.6 / 24.45s 共 10 个采样点 + 首帧 0.0s + 末帧 24.4s / 精确末帧第 588 帧）逐帧看：**除 S7（21.0–24.5s）设计内的纸艺大字「圣诞快乐」与其正上方接收者名字（默认「亲爱的」，见 F13）外**，画面无可读文字、无字幕条、无水印、无平台角标（可灵/即梦/Runway/Veo 等）、无第三方品牌 logo；音轨无旁白/对白（允许八音盒 BGM） |
+| F5 | H.264 + AAC（圣诞 BGM，非静音、不削波） | 视频 `codec_name=h264`（High、`pix_fmt=yuv420p`）；音频 `codec_name=aac` LC / 48000 Hz / stereo / ≈192 kbps，**音轨时长 = 24.5s（与画面等长 ±0.05s，约 1150 帧）**；**非静音**：`ffmpeg -af volumedetect` mean_volume ≥ −40 dB 且 max_volume ≥ −12 dB（参考实测 mean −16.4 dB / max −3.0 dB）；**不削波**：max_volume ≤ −0.5 dB 且 `astats` Flat factor ≈ 0、Peak level < 0 dBFS；音轨为 BGM（如 Jingle Bells 等公版曲），无旁白 / 对白 |
+| F6 | 无字幕 / 水印 / 平台 logo | 抽帧（1.25 / 4.7 / 7.5 / 13.75 / 16.25 / 18.65 / 20.4 / 21.8 / 23.6 / 24.45s 共 10 个采样点 + 首帧 0.0s + 末帧 24.4s / 精确末帧第 588 帧）逐帧看：**除 S7（21.0–24.5s）设计内的纸艺大字「圣诞快乐」与其正上方接收者名字（默认「亲爱的」，见 F13）外**，画面无可读文字、无字幕条、无水印、无平台角标（可灵/即梦/Runway/Veo 等）、无第三方品牌 logo；音轨为 BGM、无旁白/对白（BGM 为纯音乐） |
 | F7 | 7 个节点齐全（按时间码） | **0.0–2.5s** 圣诞树全景（树/灯串/纸雪/礼物存放处入镜）→ **2.5–12.5s** 树下共舞（10.0s 一镜到底：8 段大动作 + 3 次 360° 旋转）→ **12.5–15.0s** 携手走到礼物存放处 → **15.0–17.5s** 取出礼物（双手捧出）→ **17.5–19.8s** 赠礼（递出→接过→惊喜反应）→ **19.8–21.0s** 并肩（揽肩）看树顶星、R 抱着礼物 → **21.0–24.5s** S7 庆祝收尾（21.0–22.2 礼盒飞至画面正中、放大 2.4×、悬停；22.0–24.5 上方「圣诞快乐」纸艺大字（红字金边 + 积雪 + 灯串/星/雪花/冬青），其正上方为接收者名字（默认「亲爱的」）；纸屑纸雪；24.1–24.5 定格）；缺任一点判不通过 |
 | F8 | 角色锚点与礼物 7 镜一致 | 逐镜对比：G/R 的发型·服装·配饰锚点 S1–S7 不漂移（不换人、不换装）；同框时 G 左 R 右；全片只有两名纸偶（无同款分身、无第三人、无多指）；{{GIFT}} 轮廓与主色在 S4→S5→S6→S7 一致（S7 居中放大仍为同一红盒金缎带）；{{LOC}} 位置与形态在 S1→S2→S3→S4 一致 |
 | F9 | 逐镜 prompt 含身份前缀 | prompt.md §3 有「固定前缀 · 中文」+「固定前缀 · English」两行（含 G/R 锚点，7 镜复用同一串）；§7 每镜中文 / 英文提示词均带 G/R 身份标注（中：`G（男生）`/`R（女生）` 或对应方向；英：`G (the man, giver, reference 1)` / `R (the woman, receiver, reference 2)`）；§7 用法写明「单镜生成 = §3 固定前缀 + 该镜提示词」。缺任一镜身份标注即不通过 |
@@ -102,12 +102,12 @@ ID：SKILL-001　标题：一句话说清现象
 | F13 | S7 接收礼物者名字 | **默认「亲爱的」**：不传 `--receiver-name` / `?name=` 时，S7「圣诞快乐」正上方显示同款纸艺名字「亲爱的」（brief.json `inputs.receiver_name.source = default`）；**可配**：`prepare_brief.py --receiver-name 小雅`（或模板 `?name=小雅`）时，prompt.md 的 S7 段、主提示词与 brief.json `inputs.receiver_name.name` 同步为「小雅」（`source: user`）；示例帧 `christmas-couple-reel_s7-name-example.png`（?name=小雅）应显示「小雅」；**长度**：1–12 字（模板按字素截断到 12 字、空/全空白回退「亲爱的」；脚本对超过 12 字或含换行/控制字符报错退出码 2——两种入口口径分别记录）；**位置**：名字在「圣诞快乐」**正上方居中**、不压主标题、不出画；**字号小于主标题**（模板 170px vs 主标题 310px，长名自动缩小、下限 56px）；**同款纸艺字**（见 F14）；**无白底**：名字后面没有纸白底衬 / 纸牌 / 半透明底框（与主标题同款纸艺字）；**归属**：名字是收礼方 R 的称呼（男→女 = 女生，女→男 = 男生），不随 G 变化 |
 | F14 | S7 标题/名字字体纸艺同风格（清晰版） | 「圣诞快乐」与名字均为**纸艺同风格 · 清晰版**：楷体/宋体笔锋衬线（`Kaiti SC / STKaiti / Songti SC / STSong / Hiragino Mincho ProN / serif`，700）；逐字自下而上四层 = **圣诞红剪纸投影 `#B23A32`（整字右下偏移）+ 深棕厚切边 `#5A3E2B` + 纸白厚边 `#F6F0E6` + 干净实心红纸字面 `#B23A32`**，受光侧浅高光 + 极淡纸纹（仅字面内）+ 顶部雪帽（纸白波浪雪线）；**无光晕 / 无羽化 / 无多层细描边叠加 / 无金色内细线 / 无亮面渐变**（灯泡亦无 glow）；字面在任何一帧清晰可读（不糊、不镀铬、不荧光）；主标题与名字同一 `paperText()`；**画布超采样**：主标题 2304×768 / 字号 470，名字 1536×360 / 字号 255（长名自动缩小：12 字 → 111px，下限 93px） |
 
-> 预检基准（2026-12-24，24.5s / 7 镜 + 第 7 轮字效 v2 口径；成片复验见 docs/40-christmas-skill-mp4-qa-round8.md）：prepare_brief.py 生成 prompt.md → §7 共 7 镜；S1–S6 中文「无对白、无字幕、无背景音乐」6 处 + 英文 6 处；S7 等价约束（画面文字只有「亲爱的」与「圣诞快乐」）；固定前缀 5 处、`G（` 18 处、`reference 1` 12 处；女→男 §7 逐镜性别专属词 0 命中；S7 字体口径 = 红纸字面 `#B23A32` + 纸白厚边 `#F6F0E6` + 深棕切边 `#5A3E2B` + 圣诞红剪纸投影，无光晕 / 羽化 / 多层描边，名字无白底；示例帧：`christmas-couple-reel_s7-name-example.png`（?name=小雅）与 `christmas-couple-reel_s7-name-long12.png`（12 字），默认「亲爱的」以默认成片 S7 帧为准。
+> 预检基准（2026-12-24，24.5s / 7 镜 + 第 8 轮 BGM 口径；成片复验见 docs/42-christmas-skill-mp4-qa-round9.md）：prepare_brief.py 生成 prompt.md → §7 共 7 镜；S1–S6 中文「无对白、无字幕、无背景音乐」6 处 + 英文 6 处；S7 等价约束（画面文字只有「亲爱的」与「圣诞快乐」）；固定前缀 5 处、`G（` 18 处、`reference 1` 12 处；女→男 §7 逐镜性别专属词 0 命中；S7 字体 = 红纸字面 `#B23A32` + 纸白厚边 `#F6F0E6` + 深棕切边 `#5A3E2B` + 圣诞红剪纸投影（无光晕/羽化/多层描边，名字无白底）；成片音轨 = 圣诞 BGM（aac LC 48 kHz stereo ≈192 kbps，24.5s，mean ≈ −16.4 dB / max ≈ −3.0 dB，无削波）。
 
 ## 7. 成片抽检步骤
 
 1. **生成两份参考包**：`python3 scripts/prepare_brief.py --out /tmp/skill-man`（默认男→女）与 `python3 scripts/prepare_brief.py --giver woman --out /tmp/skill-woman`（女→男）；确认各自产出 `brief.json` + `prompt.md`，且无未替换占位符（`{{` / `}}`）。
-2. **规格（F1–F5）**：`ffprobe -v error -select_streams v:0 -show_entries stream=codec_name,pix_fmt,width,height,r_frame_rate,avg_frame_rate,nb_frames -show_entries format=duration -of default=nw=1 <mp4>`；再 `ffprobe -v error -select_streams a:0 -show_entries stream=codec_name,channels,sample_rate -of default=nw=1 <mp4>` 确认 aac。逐项对照 F1–F5 记录数值。
+2. **规格（F1–F5）**：`ffprobe -v error -select_streams v:0 -show_entries stream=codec_name,pix_fmt,width,height,r_frame_rate,avg_frame_rate,nb_frames -show_entries format=duration -of default=nw=1 <mp4>`；再 `ffprobe -v error -select_streams a:0 -show_entries stream=codec_name,channels,sample_rate -of default=nw=1 <mp4>` 确认 aac。逐项对照 F1–F5 记录数值。 **F5 音频**：`ffmpeg -i <mp4> -af volumedetect -vn -f null -` 记录 mean/max（非静音、不削波）；`ffmpeg -i <mp4> -af astats -vn -f null -` 看 Flat factor / Peak level（削波）；确认 `audio.duration = format.duration`（24.5s）。
 3. **抽帧（F6）**：采样点 **1.25 / 4.7 / 7.5 / 13.75 / 16.25 / 18.65 / 20.4 / 21.8 / 23.6 / 24.45 s**（S2 共舞一镜到底取 4.7 与 7.5 两点；S7 庆祝段取 21.8 与 23.6、末段 24.45），加首帧 0.0s 与末帧 24.4s（精确末帧用 `-vf 'select=eq(n\,587)' -vsync 0 -frames:v 1`；`-ss 24.5` 已超末帧起点 24.458s 会抽不到图），各抽 1 帧：`ffmpeg -ss <t> -i <mp4> -frames:v 1 /tmp/f_<t>.png`；逐帧看有无文字、字幕条、水印、平台角标、品牌 logo（S7 的设计内「圣诞快乐」除外）。
 4. **看片一遍（1× 速，F7/F8）**：核对 7 节点顺序与时间码、同框 G 左 R 右、两名纸偶无分身/第三人/多指、G/R 锚点全片一致、礼物 S5→S7 一致、存放处 S1→S5 一致；对 G/R 各截 2 帧并排比对服装与发型。
 5. **prompt 静态检查（F9–F11）**：`grep -n '固定前缀' prompt.md` 应有「固定前缀 · 中文」与「固定前缀 · English」两行；`grep -c 'G（' prompt.md` 与 `grep -c 'reference 1' prompt.md` 应 ≥7；`grep -ci '无对白、无字幕、无背景音乐' prompt.md` 与 `grep -ci 'no dialogue, no subtitles, no background music' prompt.md` 各应 ≥7；逐镜通读确认每镜只有 1 个主运镜、无「切到 / 转场 / cut to」。
