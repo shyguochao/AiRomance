@@ -5,9 +5,7 @@
 ```text
 请安装并执行 Agent Skill：christmas-couple-dance-video（圣诞情侣纸艺定格短片）。
 
-获取方式（任一）：
-- GitHub：https://github.com/shyguochao/AiRomance → 目录 `.dsh/skills/christmas-couple-dance-video/`
-- 本机：/Users/guochao05/gc-code/Project/hermes-workspace/projects/AiRomance/.dsh/skills/christmas-couple-dance-video/
+获取方式（GitHub）：https://github.com/shyguochao/AiRomance → 目录 `.dsh/skills/christmas-couple-dance-video/`
 
 安装后读取 SKILL.md，按它的引导向我收集照片（男/女）、礼物存放处、礼物、赠礼方向和接收礼物者名字，然后按 SKILL 直接生成视频。
 ```
